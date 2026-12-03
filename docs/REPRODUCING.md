@@ -95,7 +95,8 @@ The main numbers you should get back:
 |---|---|
 | OWASP Benchmark, static analysis | TPR 0.934, FPR 0.112, score 0.822 |
 | OWASP Benchmark, hybrid with adapted CodeBERT (5-fold CV) | TPR 0.926, FPR 0.013, score 0.914 |
-| OWASP Benchmark, CodeQL taint query `java/sql-injection` (all SQLi rules) | TPR 1.000, FPR 0.375, score 0.625 (FPR 0.892, score 0.108) |
+| OWASP Benchmark, CodeQL taint query only (`java/sql-injection`) | TPR 1.000, FPR 0.375, score 0.625 |
+| OWASP Benchmark, CodeQL all SQLi rules (adds `java/concatenated-sql-query`) | TPR 1.000, FPR 0.892, score 0.1078 |
 | Real applications (46 sinks), hybrid LR | F1 0.923 |
 | Real applications (46 sinks), CodeQL | F1 0.909 |
 | Automatic fixes, executed attacks after fixing | 0 of 19 succeed |
