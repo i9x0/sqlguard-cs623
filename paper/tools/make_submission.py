@@ -63,6 +63,7 @@ PLAN = {
     "05_Technical_Documentation": [
         ("docs/TECHNICAL_DOCUMENTATION.md", "TECHNICAL_DOCUMENTATION.md"),
         ("docs/REPRODUCING.md", "REPRODUCING.md"),
+        ("docs/TEST_RESULTS.md", "TEST_RESULTS.md"),
         ("docs/images", "images"),
         ("README.md", "README_project.md"),
         ("integrations/README.md", "INTEGRATIONS.md"),

@@ -15,7 +15,7 @@
   description: Hybrid static + ML SQL-injection scan of staged Python/Java/JS/TS files; blocks the commit on findings.
   entry: integrations/pre-commit/sqlguard-pre-commit.sh
   language: script
-  files: '\.(py|java|js|ts)$'
+  files: '\.(py|java|js|mjs|cjs)$'
   pass_filenames: true
   require_serial: true
   stages: [pre-commit, manual]
@@ -25,7 +25,7 @@
   description: Same gate implemented in PowerShell, for Windows machines without bash.
   entry: pwsh -NoProfile -File integrations/pre-commit/sqlguard-pre-commit.ps1
   language: system
-  files: '\.(py|java|js|ts)$'
+  files: '\.(py|java|js|mjs|cjs)$'
   pass_filenames: true
   require_serial: true
   stages: [pre-commit, manual]

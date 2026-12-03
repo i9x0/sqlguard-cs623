@@ -35,10 +35,10 @@ const SEVERITY_MAP = Object.freeze({
 });
 
 const SUPPORTED_LANGUAGE_IDS = Object.freeze([
-  'python', 'java', 'javascript', 'typescript', 'javascriptreact', 'typescriptreact',
+  'python', 'java', 'javascript',
 ]);
 
-const SUPPORTED_EXTENSIONS = Object.freeze(['.py', '.java', '.js', '.ts', '.jsx', '.tsx']);
+const SUPPORTED_EXTENSIONS = Object.freeze(['.py', '.java', '.js', '.mjs', '.cjs']);
 
 class SqlguardOutputError extends Error {
   constructor(message, details) {

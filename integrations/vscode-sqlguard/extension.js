@@ -233,7 +233,7 @@ async function scanDocument(doc, interactive) {
     return;
   }
   if (!isSupportedDocument(doc)) {
-    if (interactive) vscode.window.showInformationMessage('SQLGuard supports Python, Java, JavaScript and TypeScript files.');
+    if (interactive) vscode.window.showInformationMessage('SQLGuard supports Python, Java and JavaScript files.');
     return;
   }
   if (doc.isDirty && interactive) {

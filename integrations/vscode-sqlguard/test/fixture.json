@@ -61,12 +61,12 @@
       "fix": null
     },
     {
-      "file": "C:\\work\\app\\web\\api.ts",
+      "file": "C:\\work\\app\\web\\api.js",
       "line": 40,
       "col": 0,
       "end_line": 40,
       "end_col": 10,
-      "language": "typescript",
+      "language": "javascript",
       "rule_id": "SQLI-TS-CONCAT",
       "severity": "high",
       "message": "Low-confidence concatenation",

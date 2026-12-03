@@ -97,7 +97,7 @@ Step-by-step instructions, with the expected numbers, are in [`docs/REPRODUCING.
 
 The fine-tuned CodeBERT checkpoint (about 500 MB) is not in the repository; `train_codebert.py` recreates it.
 
-The design is described in [`docs/TECHNICAL_DOCUMENTATION.md`](docs/TECHNICAL_DOCUMENTATION.md).
+The design is described in [`docs/TECHNICAL_DOCUMENTATION.md`](docs/TECHNICAL_DOCUMENTATION.md). The output of the last full test run (22 core tests, 23 + 8 extension tests) is in [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md).
 
 ## Ethics
 

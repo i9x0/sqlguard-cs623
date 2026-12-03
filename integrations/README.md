@@ -25,7 +25,7 @@ first seen:
  │                      ▼                       │        │  │            │   artifacts, MR       │  │
  │  (2) pre-commit gate                         │  push  │  │            ▼   Code Quality        │  │
  │  ┌────────────────────────────────────────┐  │ ─────► │  │   sqlguard_gate.py --fail-on high  │  │
- │  │ staged .py/.java/.js/.ts only          │  │        │  │      │                    │        │  │
+ │  │ staged .py/.java/.js only             │  │        │  │      │                    │        │  │
  │  │ export index ─► scan ─► findings?      │  │        │  │   pass ─► merge     fail ─► block  │  │
  │  │   no  ─► commit                        │  │        │  └────────────────────────────────────┘  │
  │  │   yes ─► BLOCK (+ auto-fix hint)       │  │        │                                          │
@@ -39,7 +39,7 @@ first seen:
 | Stage | Location | Scope | Blocks on | Output |
 |---|---|---|---|---|
 | IDE | `vscode-sqlguard/` | current file on save, or the workspace on demand | never blocks; it informs | diagnostics, Quick Fixes, status bar count |
-| Pre-commit | `pre-commit/` | staged `.py/.java/.js/.ts` files (index content) | any finding, configurable | terminal report with fix hints |
+| Pre-commit | `pre-commit/` | staged `.py/.java/.js` files (index content) | any finding, configurable | terminal report with fix hints |
 | CI/CD | `ci/` | whole repository | severity >= `high`, configurable | SARIF 2.1.0, JSON, GitHub annotations and summary, GitLab Code Quality |
 
 ## How the stages share one contract

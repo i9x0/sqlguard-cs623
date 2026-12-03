@@ -155,7 +155,7 @@ test('mapReport groups by file (case/slash-insensitive on Windows) and applies t
   const report = m.parseCliOutput(fixtureText);
   const r = m.mapReport(report, { threshold: 0.5, platform: 'win32' });
   assert.strictEqual(r.total, 4);
-  assert.strictEqual(r.filtered, 1); // api.ts hybrid 0.3 < 0.5
+  assert.strictEqual(r.filtered, 1); // api.js hybrid 0.3 < 0.5
   assert.strictEqual(r.byFile.size, 3); // db.py (2 findings, two spellings), Repo.java, server.js
   const db = r.byFile.get(m.normalizePath('C:\\work\\app\\db.py', 'win32'));
   assert.ok(db, 'db.py group exists');
@@ -198,7 +198,9 @@ test('diagnosticKey is stable', () => {
 
 test('isSupportedFile', () => {
   assert.ok(m.isSupportedFile('a/b/C.JAVA'));
-  assert.ok(m.isSupportedFile('x.ts'));
+  assert.ok(m.isSupportedFile('x.mjs'));
+  assert.ok(!m.isSupportedFile('x.ts'));
+  assert.ok(!m.isSupportedFile('x.tsx'));
   assert.ok(!m.isSupportedFile('x.json'));
 });
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SQLGuard pre-commit gate (bash; Linux, macOS, Git Bash on Windows).
 #
-# Scans only the STAGED .py/.java/.js/.ts files and blocks the commit when
+# Scans only the STAGED .py/.java/.js files and blocks the commit when
 # SQLGuard reports findings. It scans the staged (index) version of each file,
 # not the working-tree copy, so the check covers exactly what will be committed.
 #
@@ -70,12 +70,12 @@ fi
 selected=()
 for f in ${files[@]+"${files[@]}"}; do
   case "$f" in
-    *.py|*.java|*.js|*.ts) selected+=("$f") ;;
+    *.py|*.java|*.js|*.mjs|*.cjs) selected+=("$f") ;;
   esac
 done
 
 if [ "${#selected[@]}" -eq 0 ]; then
-  say "no staged .py/.java/.js/.ts files; nothing to scan."
+  say "no staged .py/.java/.js files; nothing to scan."
   exit 0
 fi
 

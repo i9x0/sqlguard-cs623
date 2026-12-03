@@ -1,7 +1,7 @@
 {
   "name": "sqlguard",
   "displayName": "SQLGuard - SQL Injection Detector",
-  "description": "Hybrid static-analysis + ML SQL-injection detection with automatic fixes for Python, Java, JavaScript and TypeScript.",
+  "description": "Hybrid static-analysis + ML SQL-injection detection with automatic fixes for Python, Java and JavaScript.",
   "version": "1.0.0",
   "publisher": "cs623",
   "license": "MIT",
@@ -22,8 +22,7 @@
   "activationEvents": [
     "onLanguage:python",
     "onLanguage:java",
-    "onLanguage:javascript",
-    "onLanguage:typescript"
+    "onLanguage:javascript"
   ],
   "contributes": {
     "commands": [
@@ -57,12 +56,12 @@
       "editor/context": [
         {
           "command": "sqlguard.scanFile",
-          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript|typescript|javascriptreact|typescriptreact)$/",
+          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript)$/",
           "group": "sqlguard@1"
         },
         {
           "command": "sqlguard.fixFile",
-          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript|typescript|javascriptreact|typescriptreact)$/",
+          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript)$/",
           "group": "sqlguard@2"
         }
       ]

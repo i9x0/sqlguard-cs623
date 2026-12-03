@@ -118,3 +118,11 @@ A review of the submission pointed out that the paper did not link to the code o
 - **References.** All 32 DOIs resolve in the DOI registry; two redirected URLs were updated.
 - **Repository.** Published at https://github.com/i9x0/sqlguard-cs623. The five test projects are git submodules at the pinned commits. Not published: fine-tuned models (CodeBERT is ~500 MB), the course brief, and the local database password. Absolute paths in the tool outputs were rewritten as repository-relative before publishing.
 - Paper is now 12 pages (limit 12).
+
+## 2026-12-03: Second review pass
+
+A second review (made against the 25 November PDF) asked for the CodeQL comparison, removal of the "CodeQL was not run" sentence, CodeQL in the README, and a fix for the TypeScript claim. The first three were already in the 3 December version; checked again in the compiled PDF (no "could not run CodeQL", 29 CodeQL mentions, all five Benchmark scores in Table IV).
+
+- **TypeScript claim fixed.** The VS Code extension activated on TypeScript and React files and the pre-commit hook selected `.ts`, but the core only analyses `.py`, `.java` and `.js/.mjs/.cjs`. Removed TypeScript/React from `package.json` (activation events, menus, description), `lib/mapping.js` (language ids and extensions), the message in `extension.js`, both pre-commit scripts, the hook definition, the READMEs and the test fixture; the mapping test now asserts that `.ts`/`.tsx` are not supported.
+- **Paper.** One sentence added to the CodeQL comparison: ranked by recall alone CodeQL would come first, so tools must be compared on false-positive rate as well. Still 12 pages.
+- **Tests.** `python -m unittest discover -s tests` (22 OK), `npm test` in the extension (23 + 8 passed, also against the real core). Output saved in `docs/TEST_RESULTS.md`.

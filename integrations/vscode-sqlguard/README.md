@@ -83,7 +83,7 @@ code --extensionDevelopmentPath="$(pwd)/integrations/vscode-sqlguard" .
 ```
 
 This opens an Extension Development Host window with SQLGuard loaded and the
-project open. Open a `.py`, `.java`, `.js` or `.ts` file and save it, or run
+project open. Open a `.py`, `.java` or `.js` file and save it, or run
 **SQLGuard: Scan Current File**.
 
 When the project folder is the workspace, the defaults already work: the

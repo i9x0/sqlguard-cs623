@@ -3,7 +3,7 @@
   SQLGuard pre-commit gate (PowerShell 5.1+ / PowerShell 7+).
 
 .DESCRIPTION
-  Scans only the STAGED .py/.java/.js/.ts files and blocks the commit when
+  Scans only the STAGED .py/.java/.js files and blocks the commit when
   SQLGuard reports findings. It scans the staged (index) version of each file,
   so the check covers exactly what will be committed.
 
@@ -114,8 +114,8 @@ if ($Files -and $Files.Count -gt 0) {
     if ($diff.ExitCode -ne 0) { Write-Gate "git diff failed: $($diff.StdErr.Trim())"; Exit-Gate 1 }
     $candidates = @($diff.StdOut.Split([char]0) | Where-Object { $_ -ne '' })
 }
-$selected = @($candidates | Where-Object { $_ -match '\.(py|java|js|ts)$' })
-if ($selected.Count -eq 0) { Write-Gate 'no staged .py/.java/.js/.ts files; nothing to scan.'; Exit-Gate 0 }
+$selected = @($candidates | Where-Object { $_ -match '\.(py|java|js|mjs|cjs)$' })
+if ($selected.Count -eq 0) { Write-Gate 'no staged .py/.java/.js files; nothing to scan.'; Exit-Gate 0 }
 
 $python = Find-Python $repoRoot
 if (-not $python) {
