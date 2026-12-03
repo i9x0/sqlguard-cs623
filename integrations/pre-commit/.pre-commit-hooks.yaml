@@ -12,7 +12,7 @@
 
 - id: sqlguard
   name: SQLGuard SQL-injection gate
-  description: Hybrid static + ML SQL-injection scan of staged Python/Java/JS/TS files; blocks the commit on findings.
+  description: Hybrid static + ML SQL-injection scan of staged Python, Java and JavaScript files; blocks the commit on findings.
   entry: integrations/pre-commit/sqlguard-pre-commit.sh
   language: script
   files: '\.(py|java|js|mjs|cjs)$'

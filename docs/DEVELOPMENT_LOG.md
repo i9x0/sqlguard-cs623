@@ -126,3 +126,13 @@ A second review (made against the 25 November PDF) asked for the CodeQL comparis
 - **TypeScript claim fixed.** The VS Code extension activated on TypeScript and React files and the pre-commit hook selected `.ts`, but the core only analyses `.py`, `.java` and `.js/.mjs/.cjs`. Removed TypeScript/React from `package.json` (activation events, menus, description), `lib/mapping.js` (language ids and extensions), the message in `extension.js`, both pre-commit scripts, the hook definition, the READMEs and the test fixture; the mapping test now asserts that `.ts`/`.tsx` are not supported.
 - **Paper.** One sentence added to the CodeQL comparison: ranked by recall alone CodeQL would come first, so tools must be compared on false-positive rate as well. Still 12 pages.
 - **Tests.** `python -m unittest discover -s tests` (22 OK), `npm test` in the extension (23 + 8 passed, also against the real core). Output saved in `docs/TEST_RESULTS.md`.
+
+## 2026-12-03: Third review pass
+
+Checked each point against the pushed commit before changing anything.
+
+- `package.json` of the extension was already clean in the pushed version (no TypeScript in the description, activation events or menus). No change.
+- Valid and fixed: the pre-commit hook description still said "Python/Java/JS/TS"; slide 15 and its generator said ".py / .java / .js / .ts files"; the pre-commit example in `integrations/README.md` matched `.ts`; the extension's test fixture and CLI stub still used `.ts`/`SQLI-TS-CONCAT`. The earlier search had looked for "TypeScript" and missed these abbreviations. *Lesson: search for the file extension and abbreviations, not only the language name.*
+- README: CodeQL's all-rules score (0.108) now shown next to the taint-query score (0.625).
+- `docs/REPRODUCING.md`: expected test count corrected from 21 to 22.
+- New `paper/tools/check_deliverables.py` checks that the PDF, the Word copy and the slides agree (page counts, CodeQL numbers, latest paper sentence, repository link, no TypeScript claim, author name). All 11 checks pass: PDF 12 pages, Word copy 12 pages, 17 slides. `paper/tools/run_all_tests.py` runs every suite plus these checks and writes `docs/TEST_RESULTS.md`.

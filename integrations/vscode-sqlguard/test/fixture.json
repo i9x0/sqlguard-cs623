@@ -67,7 +67,7 @@
       "end_line": 40,
       "end_col": 10,
       "language": "javascript",
-      "rule_id": "SQLI-TS-CONCAT",
+      "rule_id": "SQLI-JS-CONCAT",
       "severity": "high",
       "message": "Low-confidence concatenation",
       "static_score": 0.4,

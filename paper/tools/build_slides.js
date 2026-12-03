@@ -698,7 +698,7 @@ function slide(layout, section, title) {
     const s = slide("CONTENT", "Discussion", "Integration into the DevSecOps pipeline");
     const st = [
       ["FaLaptopCode", "IDE", "VS Code extension", "scan on save; diagnostics with hybrid, static and ML scores; Quick Fix applies the parameterized query", "informs, never blocks"],
-      ["FaGitAlt", "Pre-commit", "git hook", "scans the staged version of .py / .java / .js / .ts files and prints fix hints", "blocks the commit"],
+      ["FaGitAlt", "Pre-commit", "git hook", "scans the staged version of .py / .java / .js files and prints fix hints", "blocks the commit"],
       ["FaCogs", "CI / CD", "GitHub Actions · GitLab CI", "SARIF 2.1.0 with fix objects to code scanning; JSON report; severity gate", "fails the build on high"],
       ["FaServer", "Runtime", "GuardedConnection", "DB-API wrapper: learn → monitor → enforce; raises SQLInjectionBlocked", "blocks the query"],
     ];

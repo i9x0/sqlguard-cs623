@@ -29,7 +29,7 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python -m sqlguard scan tests\samples
 ```
 
-Expected: `Ran 21 tests ... OK`, then 5 findings in `tests\samples\py_mixed.py`.
+Expected: `Ran 22 tests ... OK`, then 5 findings in `tests\samples\py_mixed.py`.
 
 ## 3. Datasets
 

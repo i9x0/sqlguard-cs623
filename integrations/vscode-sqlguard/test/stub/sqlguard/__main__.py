@@ -13,7 +13,7 @@ import sys
 
 MARK = "SQLGUARD_STUB_VULN"
 SAFE = "SQLGUARD_STUB_SAFE"
-EXTS = (".py", ".java", ".js", ".ts")
+EXTS = (".py", ".java", ".js", ".mjs", ".cjs")
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__"}
 
 

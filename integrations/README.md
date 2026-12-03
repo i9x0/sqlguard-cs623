@@ -111,7 +111,7 @@ repos:
         name: SQLGuard SQL-injection gate
         entry: integrations/pre-commit/sqlguard-pre-commit.sh
         language: script
-        files: '\.(py|java|js|ts)$'
+        files: '\.(py|java|js|mjs|cjs)$'
         require_serial: true
 ```
 

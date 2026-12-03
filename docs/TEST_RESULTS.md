@@ -8,6 +8,7 @@ Run on 2026-12-03 on Windows 10, Python 3.10.11, Node v26.14.0.
 | VS Code extension (contract stub) | `npm test` | 0 |
 | VS Code extension against the real core | `npm test  (with SQLGUARD_TEST_PYTHON and SQLGUARD_TEST_REAL_SRC set)` | 0 |
 | Smoke test of the command-line tool | `python -m sqlguard scan tests/samples   (PYTHONPATH=src)` | 1 |
+| Consistency of the paper (PDF), Word copy and slides | `python paper/tools/check_deliverables.py` | 0 |
 
 Exit code 0 means every test passed. For the smoke test, exit code 1 is the expected result: it means findings were reported (the sample file is deliberately vulnerable).
 
@@ -41,7 +42,7 @@ test_like_wildcards (test_sqlguard.TestSqlFrag) ... ok
 test_quoted_value (test_sqlguard.TestSqlFrag) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 2.177s
+Ran 22 tests in 2.356s
 
 OK
 ```
@@ -170,4 +171,24 @@ Command (from `repository root`): `python -m sqlguard scan tests/samples   (PYTH
     SQL query passed to conn.execute() is built with string concatenation from user-controlled input (request.args). Use a parameterized query.
 
 5 finding(s) in 1 file(s), 41 lines, 9 SQL sink(s) analysed in 0.02s  [ml=tfidf]
+```
+
+## Consistency of the paper (PDF), Word copy and slides
+
+Command (from `repository root`): `python paper/tools/check_deliverables.py`
+
+```text
+| Check | Result | Detail |
+|---|---|---|
+| PDF has 8-12 pages | pass | 12 pages |
+| Word copy (rendered by Word) has 8-12 pages | pass | 12 pages |
+| Old 'CodeQL was not run' wording absent (PDF / Word) | pass |  |
+| CodeQL taint score 0.625 in PDF / Word / slides | pass |  |
+| CodeQL all-rules score 0.108 in PDF / Word / slides | pass |  |
+| CodeQL real-app F1 0.909 in PDF / Word / slides | pass |  |
+| Latest paper sentence present in PDF and Word | pass |  |
+| Repository link present in PDF and Word | pass |  |
+| Results file agrees (taint 0.625, all 0.1078, apps 0.9091) | pass |  |
+| No TypeScript claim in slides | pass |  |
+| Author name in slides | pass | 17 slides |
 ```
