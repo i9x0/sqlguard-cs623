@@ -136,3 +136,7 @@ Checked each point against the pushed commit before changing anything.
 - README: CodeQL's all-rules score (0.108) now shown next to the taint-query score (0.625).
 - `docs/REPRODUCING.md`: expected test count corrected from 21 to 22.
 - New `paper/tools/check_deliverables.py` checks that the PDF, the Word copy and the slides agree (page counts, CodeQL numbers, latest paper sentence, repository link, no TypeScript claim, author name). All 11 checks pass: PDF 12 pages, Word copy 12 pages, 17 slides. `paper/tools/run_all_tests.py` runs every suite plus these checks and writes `docs/TEST_RESULTS.md`.
+
+## 2026-12-03: Fourth review pass
+
+The review repeated three points that were already live (hook description, 22 tests, CodeQL 0.108 in the README); it was most likely reading a cached copy of the repository, so the fixes were re-checked against the raw files of the pinned commit. New and fixed: `docs/REPRODUCING.md` now lists CodeQL's taint-query result (0.625) and all-rules result (0.1078) on separate rows; the README states both side by side.
