@@ -1,0 +1,41 @@
+\section{Background and Related Work}\label{sec:related}
+
+\subsection{OWASP Top 10: Injection and Insecure Design}
+OWASP's 2021 Injection category (A03) maps 33 CWEs, including CWE-89, and reports a maximum incidence rate of 19.09\% and 274{,}228 occurrences~\cite{owasp2021a03}. The 2025 edition (A05) maps 37 CWEs, with 1{,}404{,}249 occurrences and 62{,}445 CVEs. It states that stored procedures ``can still introduce SQL injection'' if they concatenate queries and data, and that table and column names ``cannot be escaped''~\cite{owasp2025a05}. Insecure Design (A04:2021, A06:2025) covers flaws that come from design decisions rather than implementation slips~\cite{owasp2021a04,owasp2025a06}. Building queries by string concatenation, or letting an LLM agent emit SQL directly, is such a design decision. This motivates a control that operates at the design level (a runtime structure check) in addition to code-level fixes.
+
+\subsection{Limits of Traditional Mitigations}
+Parameterized queries are the primary defence, but ``parameter markers represent data values, not table names, column names, or SQL keywords''~\cite{owaspsqlicheatsheet}. Dynamic \texttt{ORDER BY} therefore needs an allow-list. Manual escaping is ``strongly discouraged''~\cite{owaspsqlicheatsheet}. Binding the arguments of a stored procedure protects the call, but not dynamic SQL built inside the procedure~\cite{cwe89}. Second-order SQLi stores the payload first and uses it later; Dahse and Holz found 159 second-order vulnerabilities in six applications~\cite{dahse2014second}. Most tools treat data read back from the database as trusted.
+
+\subsection{Static Analysis Tools}
+Bandit's B608 rule flags strings that look like SQL and are built by formatting~\cite{bandit_b608}. It has no data flow, so a constant concatenation is flagged while a query built in a helper is missed. CodeQL's \texttt{py/sql-injection} is a source-to-sink taint query that depends on modelled sources, sinks and sanitizers~\cite{codeql_pysqli}. In Semgrep, ``interprocedural taint analysis is a Semgrep Pro feature''~\cite{semgrep_taint}. SonarQube's taint rules need a full server analysis, and custom taint configuration requires the Enterprise edition~\cite{sonarqube_security}. FindSecBugs provides eleven SQLi patterns for JVM APIs~\cite{findsecbugs}. Livshits and Lam pioneered static taint queries for Java~\cite{livshits2005finding}. Li et~al.\ compared seven free Java SAST tools: they perform well on synthetic suites, yet detect ``only 12.7\% of real-world vulnerabilities''~\cite{li2023sast}.
+
+\subsection{AI-Based Vulnerability Detection}
+Pre-trained code models are the basis of most learned detectors. CodeBERT is a bimodal NL--PL Transformer~\cite{feng2020codebert}; GraphCodeBERT adds data-flow edges~\cite{guo2021graphcodebert}; CodeT5 is an identifier-aware encoder--decoder~\cite{wang2021codet5}. CodeXGLUE's defect-detection task uses Devign data, on which CodeBERT reaches 62.08\% accuracy~\cite{lu2021codexglue,zhou2019devign}. Graph neural networks (Devign~\cite{zhou2019devign}), slice-based BLSTMs (VulDeePecker, SySeVR~\cite{li2018vuldeepecker,li2022sysevr}) and LineVul~\cite{fu2022linevul} target C/C++. Their datasets (Big-Vul~\cite{fan2020bigvul}, DiverseVul~\cite{chen2023diversevul}, PrimeVul~\cite{ding2025primevul}) contain almost no CWE-89. Chakraborty et~al.\ showed that reported accuracies ``of up to 95\%'' fall ``by more than 50\%'' in realistic settings~\cite{chakraborty2022reveal}, and PrimeVul confirms this collapse~\cite{ding2025primevul}. For SQLi, the usable labelled code sources are Juliet's CWE-89 Java cases~\cite{boland2012juliet}, the OWASP Benchmark~\cite{owaspbenchmark}, and CWE-89 subsets of CVEfixes and CrossVul~\cite{bhandari2021cvefixes,nikitopoulos2021crossvul}. VulnDB and VulDB, named in the project brief, are vulnerability-advisory databases, not labelled code corpora.
+
+\subsection{Runtime Defences and Payload Classifiers}
+SQLrand randomizes SQL keywords~\cite{boyd2004sqlrand}. AMNESIA checks runtime queries against a statically built model~\cite{halfond2005amnesia}, and parse-tree validation compares query structure before and after input insertion~\cite{buehrer2005parse}. SQLCheck formalized injection as a change in the intended syntactic structure~\cite{su2006essence}. CANDID mines the intended structure from benign candidate inputs~\cite{bandhakavi2007candid}, and WASP uses positive tainting~\cite{halfond2008wasp}. These systems report few or no false positives, but they require instrumentation and do not repair code. ML classifiers on query text report detection rates of up to 99.96\%~\cite{kakisim2024mvc}. WAF-A-MoLE, however, bypasses all the ML-based WAFs it evaluates~\cite{demetrio2020wafamole}. OWASP CRS sees only HTTP traffic~\cite{owaspcrs}.
+
+\subsection{Hybrid Analysis and Automated Repair}
+WAP combines PHP taint analysis, a data-mining false-positive predictor and automatic correction. It found 388 vulnerabilities in 1.4\,MLOC, with precision about 45\% better than Pixy~\cite{medeiros2016wap}. Shar et~al.\ combine static and dynamic attributes to predict SQLi and XSS~\cite{shar2013hybrid}. IRIS uses an LLM to infer taint specifications for CodeQL and doubles its detections on CWE-Bench-Java (27 to 55)~\cite{li2025iris}. For repair, Thomas et~al.\ generate Java prepared statements automatically~\cite{thomas2009prepared}. VulRepair fine-tunes CodeT5 on C/C++ fixes~\cite{fu2022vulrepair}. LLMs can repair synthetic scenarios but struggle to produce functionally correct fixes for historical bugs~\cite{pearce2023zeroshot}. DevSecOps reviews stress developer-centred tools that support shift-left, continuous assessment~\cite{rajapakse2022devsecops,nist2022ssdf}.
+
+\begin{table*}[t]
+\centering
+\caption{Positioning of SQLGuard against existing approach families (based on the cited sources).}
+\label{tab:related}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+\textbf{Family} & \textbf{Representative work} & \textbf{Stage} & \textbf{Source code?} & \textbf{Main weakness} & \textbf{Auto-fix?}\\
+\midrule
+Pattern/AST linters & Bandit B608~\cite{bandit_b608}, FindSecBugs~\cite{findsecbugs} & IDE/CI & yes & no data flow, many FPs & no\\
+Static taint (SAST) & CodeQL~\cite{codeql_pysqli}, Semgrep~\cite{semgrep_taint}, SonarQube~\cite{sonarqube_security} & IDE/CI & yes & misses real flows~\cite{li2023sast}; paid inter-procedural tiers & suggestions\\
+Runtime structure checks & AMNESIA~\cite{halfond2005amnesia}, SQLCheck~\cite{su2006essence}, CANDID~\cite{bandhakavi2007candid}, WASP~\cite{halfond2008wasp} & runtime & instrumentation & no location to fix & no\\
+Payload ML / WAF & MVC-BiCNN~\cite{kakisim2024mvc}, CRS~\cite{owaspcrs} & HTTP edge & no & evasion~\cite{demetrio2020wafamole} & no\\
+Code DL detectors & Devign~\cite{zhou2019devign}, LineVul~\cite{fu2022linevul}, CodeBERT~\cite{feng2020codebert} & IDE/CI & yes & C/C++ data, collapse in realistic settings~\cite{ding2025primevul} & no\\
+Hybrid static + ML & WAP~\cite{medeiros2016wap}, Shar et al.~\cite{shar2013hybrid}, IRIS~\cite{li2025iris} & IDE/CI & yes & PHP only / traces / LLM cost & WAP: sanitizers\\
+\textbf{SQLGuard (this work)} & AST taint + TF-IDF/CodeBERT + rewrite + runtime guard & IDE, CI \emph{and} runtime & static: yes & intra-file analysis (Sec.~\ref{sec:discussion}) & \textbf{yes}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Research gap.} No openly reproducible framework for Python, Java and JavaScript database code combines (1)~AST-level taint tracking, (2)~a learned second opinion, (3)~deterministic rewriting to parameterized queries with identifier allow-lists, and (4)~a lightweight runtime structure guard that also covers SQL that is generated dynamically or by an LLM. Nor has any such framework been evaluated against open-source analysers on the OWASP Benchmark SQLi subset. Table~\ref{tab:related} summarizes the comparison.

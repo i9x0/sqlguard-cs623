@@ -1,0 +1,566 @@
+% references.bib -- CS623 project: "Hybrid AI and Static Analysis Framework for
+% SQL Injection Detection and Automated Prevention"
+% Every entry was checked against a primary source on 2026-11-25/26
+% (publisher/DOI metadata via Crossref, arXiv, ACL Anthology, NeurIPS/ICLR
+% proceedings, USENIX, OWASP, MITRE, CISA, vendor documentation).
+% Fields that could not be verified were omitted. See docs/verification_log.md.
+% Intended for IEEEtran.bst (\usepackage{url} recommended).
+
+% =====================================================================
+% 1. Standards, taxonomies, advisories, history
+% =====================================================================
+
+@misc{owasp2021a03,
+  author       = {{OWASP Foundation}},
+  title        = {{A03:2021 -- Injection}},
+  howpublished = {OWASP Top 10:2021},
+  year         = {2021},
+  url          = {https://top10.owasp.org/2021/A03_2021-Injection/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owasp2021a04,
+  author       = {{OWASP Foundation}},
+  title        = {{A04:2021 -- Insecure Design}},
+  howpublished = {OWASP Top 10:2021},
+  year         = {2021},
+  url          = {https://top10.owasp.org/2021/A04_2021-Insecure_Design/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owasp2025a05,
+  author       = {{OWASP Foundation}},
+  title        = {{A05:2025 -- Injection}},
+  howpublished = {OWASP Top 10:2025},
+  year         = {2025},
+  url          = {https://top10.owasp.org/2025/A05_2025-Injection/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owasp2025a06,
+  author       = {{OWASP Foundation}},
+  title        = {{A06:2025 -- Insecure Design}},
+  howpublished = {OWASP Top 10:2025},
+  year         = {2025},
+  url          = {https://top10.owasp.org/2025/A06_2025-Insecure_Design/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{cwe89,
+  author       = {{MITRE}},
+  title        = {{CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')}},
+  howpublished = {Common Weakness Enumeration},
+  url          = {https://cwe.mitre.org/data/definitions/89.html},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{cwetop25_2025,
+  author       = {{MITRE}},
+  title        = {{2025 CWE Top 25 Most Dangerous Software Weaknesses}},
+  year         = {2025},
+  url          = {https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{rfp1998phrack,
+  author       = {{rain.forest.puppy}},
+  title        = {{NT} Web Technology Vulnerabilities},
+  howpublished = {Phrack Magazine, vol. 8, no. 54, article 08},
+  month        = dec,
+  year         = {1998},
+  url          = {https://phrack.org/issues/54/nt-web-technology-vulnerabilities.html},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{cisa2024sqli,
+  author       = {{Cybersecurity and Infrastructure Security Agency (CISA) and Federal Bureau of Investigation (FBI)}},
+  title        = {Secure by Design Alert: Eliminating {SQL} Injection Vulnerabilities in Software},
+  month        = mar,
+  year         = {2024},
+  url          = {https://www.cisa.gov/resources-tools/resources/secure-design-alert-eliminating-sql-injection-vulnerabilities-software},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owaspsqlicheatsheet,
+  author       = {{OWASP Cheat Sheet Series}},
+  title        = {{SQL} Injection Prevention Cheat Sheet},
+  url          = {https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{djangorawsql,
+  author       = {{Django Software Foundation}},
+  title        = {Performing raw {SQL} queries (Django 5.2 documentation)},
+  url          = {https://docs.djangoproject.com/en/5.2/topics/db/sql/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+% =====================================================================
+% 2. Static analysis tools and benchmarks
+% =====================================================================
+
+@misc{bandit_b608,
+  author       = {{PyCQA}},
+  title        = {{B608}: Test for {SQL} injection (hardcoded\_sql\_expressions) -- Bandit documentation},
+  url          = {https://bandit.readthedocs.io/en/latest/plugins/b608_hardcoded_sql_expressions.html},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{codeql_pysqli,
+  author       = {{GitHub}},
+  title        = {{SQL} query built from user-controlled sources ({CodeQL} query py/sql-injection)},
+  url          = {https://codeql.github.com/codeql-query-help/python/py-sql-injection/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{semgrep_taint,
+  author       = {{Semgrep}},
+  title        = {Taint analysis -- Semgrep documentation},
+  url          = {https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{sonarqube_security,
+  author       = {{SonarSource}},
+  title        = {Security-related rules -- {SonarQube} Server 2025.1 documentation},
+  year         = {2025},
+  url          = {https://docs.sonarsource.com/sonarqube-server/2025.1/user-guide/rules/security-related-rules},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{findsecbugs,
+  author       = {{Find Security Bugs project}},
+  title        = {Bug Patterns -- Find Security Bugs},
+  url          = {https://find-sec-bugs.github.io/bugs.htm},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owaspbenchmark,
+  author       = {{OWASP Foundation}},
+  title        = {{OWASP} Benchmark Project},
+  url          = {https://owasp.org/www-project-benchmark/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{owaspcrs,
+  author       = {{OWASP CRS Project}},
+  title        = {{OWASP CRS} (Core Rule Set)},
+  url          = {https://coreruleset.org/},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@article{boland2012juliet,
+  author  = {Tim Boland and Paul E. Black},
+  title   = {Juliet 1.1 {C/C++} and {Java} Test Suite},
+  journal = {Computer},
+  volume  = {45},
+  number  = {10},
+  pages   = {88--90},
+  month   = oct,
+  year    = {2012},
+  doi     = {10.1109/MC.2012.345}
+}
+
+@inproceedings{livshits2005finding,
+  author    = {V. Benjamin Livshits and Monica S. Lam},
+  title     = {Finding Security Vulnerabilities in {Java} Applications with Static Analysis},
+  booktitle = {Proc. 14th USENIX Security Symposium},
+  pages     = {271--286},
+  year      = {2005},
+  url       = {https://www.usenix.org/legacy/events/sec05/tech/livshits.html}
+}
+
+@inproceedings{dahse2014second,
+  author    = {Johannes Dahse and Thorsten Holz},
+  title     = {Static Detection of Second-Order Vulnerabilities in Web Applications},
+  booktitle = {Proc. 23rd USENIX Security Symposium},
+  address   = {San Diego, CA, USA},
+  pages     = {989--1003},
+  month     = aug,
+  year      = {2014},
+  url       = {https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/dahse}
+}
+
+@inproceedings{li2023sast,
+  author    = {Kaixuan Li and Sen Chen and Lingling Fan and Ruitao Feng and Han Liu and Chengwei Liu and Yang Liu and Yixiang Chen},
+  title     = {Comparison and Evaluation on Static Application Security Testing ({SAST}) Tools for {Java}},
+  booktitle = {Proc. 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+  pages     = {921--933},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3611643.3616262}
+}
+
+% =====================================================================
+% 3. Runtime / dynamic SQLi defenses and ML payload detection
+% =====================================================================
+
+@inproceedings{boyd2004sqlrand,
+  author    = {Stephen W. Boyd and Angelos D. Keromytis},
+  title     = {{SQLrand}: Preventing {SQL} Injection Attacks},
+  booktitle = {Applied Cryptography and Network Security (ACNS 2004)},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {292--302},
+  publisher = {Springer},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-24852-1_21}
+}
+
+@inproceedings{halfond2005amnesia,
+  author    = {William G. J. Halfond and Alessandro Orso},
+  title     = {{AMNESIA}: Analysis and Monitoring for {NE}utralizing {SQL}-Injection Attacks},
+  booktitle = {Proc. 20th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages     = {174--183},
+  year      = {2005},
+  publisher = {ACM},
+  doi       = {10.1145/1101908.1101935}
+}
+
+@inproceedings{buehrer2005parse,
+  author    = {Gregory Buehrer and Bruce W. Weide and Paolo A. G. Sivilotti},
+  title     = {Using Parse Tree Validation to Prevent {SQL} Injection Attacks},
+  booktitle = {Proc. 5th International Workshop on Software Engineering and Middleware (SEM)},
+  pages     = {106--113},
+  year      = {2005},
+  publisher = {ACM},
+  doi       = {10.1145/1108473.1108496}
+}
+
+@inproceedings{su2006essence,
+  author    = {Zhendong Su and Gary Wassermann},
+  title     = {The Essence of Command Injection Attacks in Web Applications},
+  booktitle = {Proc. 33rd ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)},
+  pages     = {372--382},
+  year      = {2006},
+  publisher = {ACM},
+  doi       = {10.1145/1111037.1111070}
+}
+
+@inproceedings{bandhakavi2007candid,
+  author    = {Sruthi Bandhakavi and Prithvi Bisht and P. Madhusudan and V. N. Venkatakrishnan},
+  title     = {{CANDID}: Preventing {SQL} Injection Attacks Using Dynamic Candidate Evaluations},
+  booktitle = {Proc. 14th ACM Conference on Computer and Communications Security (CCS)},
+  pages     = {12--24},
+  year      = {2007},
+  publisher = {ACM},
+  doi       = {10.1145/1315245.1315249}
+}
+
+@article{halfond2008wasp,
+  author  = {William G. J. Halfond and Alessandro Orso and Panagiotis Manolios},
+  title   = {{WASP}: Protecting Web Applications Using Positive Tainting and Syntax-Aware Evaluation},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {34},
+  number  = {1},
+  pages   = {65--81},
+  month   = jan,
+  year    = {2008},
+  doi     = {10.1109/TSE.2007.70748}
+}
+
+@article{kakisim2024mvc,
+  author  = {Arzu Gorgulu Kakisim},
+  title   = {A Deep Learning Approach Based on Multi-View Consensus for {SQL} Injection Detection},
+  journal = {International Journal of Information Security},
+  volume  = {23},
+  number  = {2},
+  pages   = {1541--1556},
+  year    = {2024},
+  doi     = {10.1007/s10207-023-00791-y}
+}
+
+@inproceedings{demetrio2020wafamole,
+  author    = {Luca Demetrio and Andrea Valenza and Gabriele Costa and Giovanni Lagorio},
+  title     = {{WAF-A-MoLE}: Evading Web Application Firewalls through Adversarial Machine Learning},
+  booktitle = {Proc. 35th Annual ACM Symposium on Applied Computing (SAC)},
+  pages     = {1745--1752},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3341105.3373962}
+}
+
+% =====================================================================
+% 4. LLM-generated code and SQLi
+% =====================================================================
+
+@inproceedings{pearce2022asleep,
+  author    = {Hammond Pearce and Baleegh Ahmad and Benjamin Tan and Brendan Dolan-Gavitt and Ramesh Karri},
+  title     = {Asleep at the Keyboard? {A}ssessing the Security of {GitHub} {Copilot}'s Code Contributions},
+  booktitle = {Proc. IEEE Symposium on Security and Privacy (SP)},
+  pages     = {754--768},
+  month     = may,
+  year      = {2022},
+  publisher = {IEEE},
+  doi       = {10.1109/SP46214.2022.9833571}
+}
+
+@inproceedings{perry2023users,
+  author    = {Neil Perry and Megha Srivastava and Deepak Kumar and Dan Boneh},
+  title     = {Do Users Write More Insecure Code with {AI} Assistants?},
+  booktitle = {Proc. ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  pages     = {2785--2799},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3576915.3623157}
+}
+
+@inproceedings{khoury2023chatgpt,
+  author    = {Rapha{\"e}l Khoury and Anderson R. Avila and Jacob Brunelle and Baba Mamadou Camara},
+  title     = {How Secure is Code Generated by {ChatGPT}?},
+  booktitle = {Proc. IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
+  pages     = {2445--2451},
+  year      = {2023},
+  publisher = {IEEE},
+  doi       = {10.1109/SMC53992.2023.10394237}
+}
+
+@inproceedings{pedro2025p2sql,
+  author    = {Rodrigo Pedro and Miguel E. Coimbra and Daniel Castro and Paulo Carreira and Nuno Santos},
+  title     = {Prompt-to-{SQL} Injections in {LLM}-Integrated Web Applications: Risks and Defenses},
+  booktitle = {Proc. IEEE/ACM 47th International Conference on Software Engineering (ICSE)},
+  pages     = {1768--1780},
+  year      = {2025},
+  publisher = {IEEE},
+  doi       = {10.1109/ICSE55347.2025.00007}
+}
+
+% =====================================================================
+% 5. Pre-trained code models, DL vulnerability detection, datasets
+% =====================================================================
+
+@inproceedings{feng2020codebert,
+  author    = {Zhangyin Feng and Daya Guo and Duyu Tang and Nan Duan and Xiaocheng Feng and Ming Gong and Linjun Shou and Bing Qin and Ting Liu and Daxin Jiang and Ming Zhou},
+  title     = {{CodeBERT}: A Pre-Trained Model for Programming and Natural Languages},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},
+  pages     = {1536--1547},
+  month     = nov,
+  year      = {2020},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2020.findings-emnlp.139}
+}
+
+@inproceedings{guo2021graphcodebert,
+  author    = {Daya Guo and Shuo Ren and Shuai Lu and Zhangyin Feng and Duyu Tang and Shujie Liu and Long Zhou and Nan Duan and Alexey Svyatkovskiy and Shengyu Fu and Michele Tufano and Shao Kun Deng and Colin Clement and Dawn Drain and Neel Sundaresan and Jian Yin and Daxin Jiang and Ming Zhou},
+  title     = {{GraphCodeBERT}: Pre-training Code Representations with Data Flow},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2009.08366}
+}
+
+@inproceedings{wang2021codet5,
+  author    = {Yue Wang and Weishi Wang and Shafiq Joty and Steven C. H. Hoi},
+  title     = {{CodeT5}: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation},
+  booktitle = {Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {8696--8708},
+  month     = nov,
+  year      = {2021},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.emnlp-main.685}
+}
+
+@inproceedings{lu2021codexglue,
+  author    = {Shuai Lu and Daya Guo and Shuo Ren and Junjie Huang and Alexey Svyatkovskiy and Ambrosio Blanco and Colin Clement and Dawn Drain and Daxin Jiang and Duyu Tang and Ge Li and Lidong Zhou and Linjun Shou and Long Zhou and Michele Tufano and Ming Gong and Ming Zhou and Nan Duan and Neel Sundaresan and Shao Kun Deng and Shengyu Fu and Shujie Liu},
+  title     = {{CodeXGLUE}: A Machine Learning Benchmark Dataset for Code Understanding and Generation},
+  booktitle = {Proc. Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS Datasets and Benchmarks)},
+  year      = {2021},
+  url       = {https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/c16a5320fa475530d9583c34fd356ef5-Abstract-round1.html}
+}
+
+@inproceedings{zhou2019devign,
+  author    = {Yaqin Zhou and Shangqing Liu and Jingkai Siow and Xiaoning Du and Yang Liu},
+  title     = {Devign: Effective Vulnerability Identification by Learning Comprehensive Program Semantics via Graph Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS)},
+  year      = {2019},
+  url       = {https://proceedings.neurips.cc/paper/2019/hash/49265d2447bc3bbfe9e76306ce40a31f-Abstract.html}
+}
+
+@inproceedings{li2018vuldeepecker,
+  author    = {Zhen Li and Deqing Zou and Shouhuai Xu and Xinyu Ou and Hai Jin and Sujuan Wang and Zhijun Deng and Yuyi Zhong},
+  title     = {{VulDeePecker}: A Deep Learning-Based System for Vulnerability Detection},
+  booktitle = {Proc. Network and Distributed System Security Symposium (NDSS)},
+  year      = {2018},
+  publisher = {Internet Society},
+  doi       = {10.14722/ndss.2018.23158}
+}
+
+@article{li2022sysevr,
+  author  = {Zhen Li and Deqing Zou and Shouhuai Xu and Hai Jin and Yawei Zhu and Zhaoxuan Chen},
+  title   = {{SySeVR}: A Framework for Using Deep Learning to Detect Software Vulnerabilities},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  volume  = {19},
+  number  = {4},
+  pages   = {2244--2258},
+  month   = jul,
+  year    = {2022},
+  doi     = {10.1109/TDSC.2021.3051525}
+}
+
+@article{chakraborty2022reveal,
+  author  = {Saikat Chakraborty and Rahul Krishna and Yangruibo Ding and Baishakhi Ray},
+  title   = {Deep Learning Based Vulnerability Detection: Are We There Yet?},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {48},
+  number  = {9},
+  pages   = {3280--3296},
+  month   = sep,
+  year    = {2022},
+  doi     = {10.1109/TSE.2021.3087402}
+}
+
+@inproceedings{fu2022linevul,
+  author    = {Michael Fu and Chakkrit Tantithamthavorn},
+  title     = {{LineVul}: A Transformer-based Line-Level Vulnerability Prediction},
+  booktitle = {Proc. 19th International Conference on Mining Software Repositories (MSR)},
+  pages     = {608--620},
+  year      = {2022},
+  publisher = {ACM},
+  doi       = {10.1145/3524842.3528452}
+}
+
+@inproceedings{fan2020bigvul,
+  author    = {Jiahao Fan and Yi Li and Shaohua Wang and Tien N. Nguyen},
+  title     = {A {C/C++} Code Vulnerability Dataset with Code Changes and {CVE} Summaries},
+  booktitle = {Proc. 17th International Conference on Mining Software Repositories (MSR)},
+  pages     = {508--512},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3379597.3387501}
+}
+
+@inproceedings{bhandari2021cvefixes,
+  author    = {Guru Bhandari and Amara Naseer and Leon Moonen},
+  title     = {{CVEfixes}: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software},
+  booktitle = {Proc. 17th International Conference on Predictive Models and Data Analytics in Software Engineering (PROMISE)},
+  pages     = {30--39},
+  year      = {2021},
+  publisher = {ACM},
+  doi       = {10.1145/3475960.3475985}
+}
+
+@inproceedings{nikitopoulos2021crossvul,
+  author    = {Georgios Nikitopoulos and Konstantina Dritsa and Panos Louridas and Dimitris Mitropoulos},
+  title     = {{CrossVul}: A Cross-Language Vulnerability Dataset with Commit Data},
+  booktitle = {Proc. 29th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+  pages     = {1565--1569},
+  year      = {2021},
+  publisher = {ACM},
+  doi       = {10.1145/3468264.3473122}
+}
+
+@inproceedings{chen2023diversevul,
+  author    = {Yizheng Chen and Zhoujie Ding and Lamya Alowain and Xinyun Chen and David Wagner},
+  title     = {{DiverseVul}: A New Vulnerable Source Code Dataset for Deep Learning Based Vulnerability Detection},
+  booktitle = {Proc. 26th International Symposium on Research in Attacks, Intrusions and Defenses (RAID)},
+  pages     = {654--668},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3607199.3607242}
+}
+
+@inproceedings{ding2025primevul,
+  author    = {Yangruibo Ding and Yanjun Fu and Omniyyah Ibrahim and Chawin Sitawarin and Xinyun Chen and Basel Alomair and David Wagner and Baishakhi Ray and Yizheng Chen},
+  title     = {Vulnerability Detection with Code Language Models: How Far are We?},
+  booktitle = {Proc. IEEE/ACM 47th International Conference on Software Engineering (ICSE)},
+  pages     = {1729--1741},
+  year      = {2025},
+  publisher = {IEEE},
+  doi       = {10.1109/ICSE55347.2025.00038}
+}
+
+% =====================================================================
+% 6. Hybrid static + ML / LLM approaches
+% =====================================================================
+
+@article{medeiros2016wap,
+  author  = {Iberia Medeiros and Nuno Neves and Miguel Correia},
+  title   = {Detecting and Removing Web Application Vulnerabilities with Static Analysis and Data Mining},
+  journal = {IEEE Transactions on Reliability},
+  volume  = {65},
+  number  = {1},
+  pages   = {54--69},
+  month   = mar,
+  year    = {2016},
+  doi     = {10.1109/TR.2015.2457411}
+}
+
+@inproceedings{shar2013hybrid,
+  author    = {Lwin Khin Shar and Hee Beng Kuan Tan and Lionel C. Briand},
+  title     = {Mining {SQL} Injection and Cross Site Scripting Vulnerabilities using Hybrid Program Analysis},
+  booktitle = {Proc. 35th International Conference on Software Engineering (ICSE)},
+  pages     = {642--651},
+  month     = may,
+  year      = {2013},
+  publisher = {IEEE},
+  doi       = {10.1109/ICSE.2013.6606610}
+}
+
+@inproceedings{li2025iris,
+  author    = {Ziyang Li and Saikat Dutta and Mayur Naik},
+  title     = {{IRIS}: {LLM}-Assisted Static Analysis for Detecting Security Vulnerabilities},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/582d4e27fa24168f3af1f4582655034b-Abstract-Conference.html}
+}
+
+% =====================================================================
+% 7. Automated repair / prevention
+% =====================================================================
+
+@article{thomas2009prepared,
+  author  = {Stephen Thomas and Laurie Williams and Tao Xie},
+  title   = {On Automated Prepared Statement Generation to Remove {SQL} Injection Vulnerabilities},
+  journal = {Information and Software Technology},
+  volume  = {51},
+  number  = {3},
+  pages   = {589--598},
+  month   = mar,
+  year    = {2009},
+  doi     = {10.1016/j.infsof.2008.08.002}
+}
+
+@inproceedings{fu2022vulrepair,
+  author    = {Michael Fu and Chakkrit Tantithamthavorn and Trung Le and Van Nguyen and Dinh Phung},
+  title     = {{VulRepair}: A {T5}-Based Automated Software Vulnerability Repair},
+  booktitle = {Proc. 30th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+  pages     = {935--947},
+  year      = {2022},
+  publisher = {ACM},
+  doi       = {10.1145/3540250.3549098}
+}
+
+@inproceedings{pearce2023zeroshot,
+  author    = {Hammond Pearce and Benjamin Tan and Baleegh Ahmad and Ramesh Karri and Brendan Dolan-Gavitt},
+  title     = {Examining Zero-Shot Vulnerability Repair with Large Language Models},
+  booktitle = {Proc. IEEE Symposium on Security and Privacy (SP)},
+  pages     = {2339--2356},
+  month     = may,
+  year      = {2023},
+  publisher = {IEEE},
+  doi       = {10.1109/SP46215.2023.10179324}
+}
+
+% =====================================================================
+% 8. DevSecOps / secure development lifecycle
+% =====================================================================
+
+@article{rajapakse2022devsecops,
+  author  = {Roshan N. Rajapakse and Mansooreh Zahedi and M. Ali Babar and Haifeng Shen},
+  title   = {Challenges and Solutions When Adopting {DevSecOps}: A Systematic Review},
+  journal = {Information and Software Technology},
+  volume  = {141},
+  pages   = {106700},
+  month   = jan,
+  year    = {2022},
+  doi     = {10.1016/j.infsof.2021.106700}
+}
+
+@techreport{nist2022ssdf,
+  author      = {Murugiah Souppaya and Karen Scarfone and Donna Dodson},
+  title       = {Secure Software Development Framework ({SSDF}) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities},
+  institution = {National Institute of Standards and Technology},
+  type        = {NIST Special Publication},
+  number      = {800-218},
+  month       = feb,
+  year        = {2022},
+  doi         = {10.6028/NIST.SP.800-218}
+}

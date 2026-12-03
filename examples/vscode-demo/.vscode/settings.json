@@ -1,0 +1,6 @@
+{
+  "sqlguard.pythonPath": "${workspaceFolder}/../../.venv/Scripts/python.exe",
+  "sqlguard.srcPath": "${workspaceFolder}/../../src",
+  "sqlguard.scanOnSave": true,
+  "sqlguard.scanOnOpen": true
+}

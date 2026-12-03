@@ -1,0 +1,65 @@
+# SQLGuard: CI/CD SARIF gate for GitLab CI.
+#
+# Install: either copy this job into .gitlab-ci.yml, or include it:
+#     include:
+#       - local: integrations/ci/gitlab-ci-sqlguard.yml
+#
+# Effect:  scans the whole repo, writes SARIF 2.1.0 (kept as an artifact for
+#          download or other SARIF tools), publishes a Code Quality report
+#          (findings appear in the merge-request widget), and FAILS the job
+#          when a finding has severity >= high.
+#
+# GitLab does not read SARIF in its security dashboards, which is why the
+# gate also writes the Code Quality report.
+
+stages:
+  - test
+
+sqlguard:
+  stage: test
+  image: python:3.10-slim
+  timeout: 30m
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+    PYTHONPATH: "$CI_PROJECT_DIR/src"
+    PYTHONIOENCODING: "utf-8"
+    SQLGUARD_FAIL_ON: "high"   # lowest severity that fails the build: critical|high|medium|low|none
+  cache:
+    key: sqlguard-pip
+    paths:
+      - .cache/pip
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+  before_script:
+    - python -m pip install --upgrade pip
+    - if [ -f requirements.txt ]; then pip install -r requirements.txt; else echo "no requirements.txt"; fi
+  script:
+    # SARIF report (exit 1 = findings is fine here; only 2+ is a scanner error)
+    - |
+      set +e
+      python -m sqlguard scan . --format sarif > sqlguard.sarif
+      rc=$?
+      set -e
+      echo "sqlguard (sarif) exit code: $rc"
+      if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then echo "SQLGuard scanner failed (exit $rc)"; exit "$rc"; fi
+    - python -c "import json; d = json.load(open('sqlguard.sarif', encoding='utf-8-sig')); assert d.get('version') == '2.1.0', 'not SARIF 2.1.0'"
+    # JSON report for the gate
+    - |
+      set +e
+      python -m sqlguard scan . --format json > sqlguard.json
+      rc=$?
+      set -e
+      if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then echo "SQLGuard scanner failed (exit $rc)"; exit "$rc"; fi
+    # Gate: writes the Code Quality report, then exits 1 on blocking findings
+    - python integrations/ci/sqlguard_gate.py sqlguard.json --fail-on "$SQLGUARD_FAIL_ON" --root "$CI_PROJECT_DIR" --codequality gl-code-quality-report.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - sqlguard.sarif
+      - sqlguard.json
+      - gl-code-quality-report.json
+    reports:
+      codequality: gl-code-quality-report.json

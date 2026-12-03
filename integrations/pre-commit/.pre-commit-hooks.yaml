@@ -1,0 +1,31 @@
+# SQLGuard hook definitions for the pre-commit framework (https://pre-commit.com).
+#
+# pre-commit reads this file from the ROOT of a hooks repository. To publish
+# SQLGuard as a hooks repo, copy this file to the repository root. The entry
+# paths below are relative to that root. To use the hook inside this project
+# without publishing anything, use a `repo: local` block instead; see
+# integrations/README.md.
+#
+# Both hooks scan the staged version of the matching files in ONE scanner
+# process (require_serial), and they exit non-zero to block the commit when
+# SQLGuard reports findings.
+
+- id: sqlguard
+  name: SQLGuard SQL-injection gate
+  description: Hybrid static + ML SQL-injection scan of staged Python/Java/JS/TS files; blocks the commit on findings.
+  entry: integrations/pre-commit/sqlguard-pre-commit.sh
+  language: script
+  files: '\.(py|java|js|ts)$'
+  pass_filenames: true
+  require_serial: true
+  stages: [pre-commit, manual]
+
+- id: sqlguard-powershell
+  name: SQLGuard SQL-injection gate (PowerShell)
+  description: Same gate implemented in PowerShell, for Windows machines without bash.
+  entry: pwsh -NoProfile -File integrations/pre-commit/sqlguard-pre-commit.ps1
+  language: system
+  files: '\.(py|java|js|ts)$'
+  pass_filenames: true
+  require_serial: true
+  stages: [pre-commit, manual]

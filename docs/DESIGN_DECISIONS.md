@@ -1,0 +1,15 @@
+# Design decisions
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Tool name **SQLGuard**; package `src/sqlguard` | Short and descriptive |
+| 2 | Languages: Python (full AST taint + auto-fix), Java and JavaScript (parser-based taint + auto-fix for common patterns) | The brief allows Python/Java/JS, and real benchmarks exist for all three |
+| 3 | Training data is synthetic, template-generated code in 3 languages. Real projects (OWASP Benchmark, vulpy, dvpwa, pygoat, DVNA) are used **only for testing** | Avoids train/test leakage and matches the brief ("test on open-source projects with known SQLi") |
+| 4 | ML models: TF-IDF + LogReg / Linear SVM / Random Forest, and fine-tuned CodeBERT (GPU) | The brief lists scikit-learn and CodeBERT |
+| 5 | Baselines: Bandit (B608), Semgrep registry rules, and a keyword "manual grep review" baseline. CodeQL and SonarQube are discussed, not run | The CodeQL bundle and a SonarQube server were not among the project's downloads |
+| 6 | Runtime layer: a DB-API connection wrapper (learn, then enforce) tested on PostgreSQL 16 (Docker) and SQLite | The brief says "optionally integrate a runtime protection layer" and targets PostgreSQL |
+| 7 | Added the small pip parsers `javalang` and `esprima` for Java/JS ASTs | Same kind of dependency as the other pip libraries |
+| 8 | Hybrid fusion gated by static certainty, w = 0.5, threshold 0.5 (chosen a priori; sensitivity in Fig. 3) | Stops ML from overriding constant/parameterized SQL and limits the damage a mismatched model can do |
+| 9 | Runtime ML and heuristics run on the literal-masked query | Benign data that looks like an attack (escaped payloads) must not be blocked |
+| 10 | Report synthetic results separately and treat real-code results as the main evidence; disclose the dev/test overlap on the Benchmark | The same author wrote the generator and the rules |
+| 11 | CodeQL and SonarQube are discussed but not run | Not among the project's downloads, and SonarQube needs a server |

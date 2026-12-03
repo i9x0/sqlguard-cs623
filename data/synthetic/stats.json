@@ -1,0 +1,30 @@
+{
+ "total": 7800,
+ "patterns": 65,
+ "by_lang_split_label": {
+  "java|test|0": 144,
+  "java|test|1": 144,
+  "java|train|0": 672,
+  "java|train|1": 672,
+  "java|unseen|0": 120,
+  "java|unseen|1": 240,
+  "java|val|0": 144,
+  "java|val|1": 144,
+  "javascript|test|0": 126,
+  "javascript|test|1": 126,
+  "javascript|train|0": 588,
+  "javascript|train|1": 588,
+  "javascript|unseen|0": 120,
+  "javascript|unseen|1": 240,
+  "javascript|val|0": 126,
+  "javascript|val|1": 126,
+  "python|test|0": 216,
+  "python|test|1": 234,
+  "python|train|0": 1008,
+  "python|train|1": 1092,
+  "python|unseen|0": 240,
+  "python|unseen|1": 240,
+  "python|val|0": 216,
+  "python|val|1": 234
+ }
+}

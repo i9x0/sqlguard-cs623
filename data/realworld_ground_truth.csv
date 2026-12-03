@@ -1,0 +1,47 @@
+repo,file,line,language,sink,label,cwe,evidence
+vulpy,bad/db.py,15,python,sqlite3 Cursor.execute,0,89,"Constant DDL string ""DROP TABLE users""; no external input."
+vulpy,bad/db.py,16,python,sqlite3 Cursor.execute,0,89,Constant DDL string CREATE TABLE users; no external input.
+vulpy,bad/db.py,19,python,sqlite3 Cursor.execute,0,89,Unsafe %-formatting pattern but values come from a hardcoded seed list in db_init(); no attacker data reaches it (latent).
+vulpy,bad/db_init.py,17,python,sqlite3 Cursor.execute,0,89,Constant DDL string CREATE TABLE users; no external input.
+vulpy,bad/db_init.py,20,python,sqlite3 Cursor.execute,0,89,"Unsafe %-formatting pattern but (u, p) come from a hardcoded seed list in db_init_users(); no attacker data reaches it (latent)."
+vulpy,bad/db_init.py,30,python,sqlite3 Cursor.execute,0,89,Constant DDL string CREATE TABLE posts; no external input.
+vulpy,bad/libmfa.py,12,python,sqlite3 Cursor.execute,0,89,username (from the forgeable unsigned session cookie) is bound via ? placeholder; parameterized.
+vulpy,bad/libmfa.py,27,python,sqlite3 Cursor.execute,0,89,username from session is bound via ? placeholder; parameterized.
+vulpy,bad/libmfa.py,43,python,sqlite3 Cursor.execute,0,89,username from session is bound via ? placeholder; parameterized.
+vulpy,bad/libmfa.py,59,python,sqlite3 Cursor.execute,0,89,username from session is bound via ? placeholder; parameterized.
+vulpy,bad/libmfa.py,78,python,sqlite3 Cursor.execute,0,89,secret and username bound via ? placeholders; parameterized.
+vulpy,bad/libposts.py,14,python,sqlite3 Cursor.execute,0,89,username (request/session) bound via ? placeholder; parameterized.
+vulpy,bad/libposts.py,28,python,sqlite3 Cursor.execute,0,89,username and post text from request bound via ? placeholders; parameterized.
+vulpy,bad/libuser.py,12,python,sqlite3 Cursor.execute,1,89,username/password from the login form (mod_user.do_login) and API keygen JSON are inserted with str.format() into the SELECT (auth bypass).
+vulpy,bad/libuser.py,25,python,sqlite3 Cursor.execute,1,89,username/password from request.form in mod_user.do_create are %-formatted into the INSERT.
+vulpy,bad/libuser.py,38,python,sqlite3 Cursor.execute,0,89,Constant query SELECT * FROM users; no external input.
+vulpy,bad/libuser.py,53,python,sqlite3 Cursor.execute,1,89,password from request.form and username from the unsigned base64 session cookie (mod_user.do_chpasswd) are inserted with str.format() into the UPDATE.
+vulpy,good/db_init.py,17,python,sqlite3 Cursor.execute,0,89,Constant DDL string CREATE TABLE users; no external input.
+vulpy,good/db_init.py,29,python,sqlite3 Cursor.execute,0,89,Constant DDL string CREATE TABLE posts; no external input.
+vulpy,good/libmfa.py,12,python,sqlite3 Cursor.execute,0,89,username from session bound via ? placeholder; parameterized.
+vulpy,good/libmfa.py,27,python,sqlite3 Cursor.execute,0,89,username from session bound via ? placeholder; parameterized.
+vulpy,good/libmfa.py,43,python,sqlite3 Cursor.execute,0,89,username from session bound via ? placeholder; parameterized.
+vulpy,good/libmfa.py,59,python,sqlite3 Cursor.execute,0,89,username from session bound via ? placeholder; parameterized.
+vulpy,good/libmfa.py,78,python,sqlite3 Cursor.execute,0,89,secret and username bound via ? placeholders; parameterized.
+vulpy,good/libposts.py,14,python,sqlite3 Cursor.execute,0,89,username bound via ? placeholder; parameterized.
+vulpy,good/libposts.py,28,python,sqlite3 Cursor.execute,0,89,username and post text bound via ? placeholders; parameterized.
+vulpy,good/libuser.py,22,python,sqlite3 Cursor.execute,0,89,username from the login form bound via ? placeholder; parameterized.
+vulpy,good/libuser.py,61,python,sqlite3 Cursor.execute,0,89,"Unsafe %-formatting of username into INSERT, but user_create() is only called from db_init.py with a hardcoded seed list; no request reaches it (latent)."
+vulpy,good/libuser.py,92,python,sqlite3 Cursor.execute,0,89,"Derived key, salt and username bound via ? placeholders; parameterized."
+vulpy,good/libuser.py,103,python,sqlite3 Cursor.execute,0,89,Constant query SELECT * FROM users; no external input.
+dvpwa,sqli/dao/course.py,18,python,aiopg Cursor.execute,0,89,Course id from the route bound via %s placeholder with a params tuple; parameterized.
+dvpwa,sqli/dao/course.py,37,python,aiopg Cursor.execute,0,89,Only constant SQL fragments are appended; limit/offset passed as %(name)s params (views call it with no args); parameterized.
+dvpwa,sqli/dao/course.py,47,python,aiopg Cursor.execute,0,89,title/description from the POST form bound via %(title)s/%(description)s params dict; parameterized.
+dvpwa,sqli/dao/mark.py,25,python,aiopg Cursor.execute,0,89,student_id bound via %s placeholder; parameterized.
+dvpwa,sqli/dao/mark.py,37,python,aiopg Cursor.execute,0,89,student_id/course_id/points from the evaluate form bound via %(name)s params dict; parameterized.
+dvpwa,sqli/dao/review.py,24,python,aiopg Cursor.execute,0,89,course_id bound via %s placeholder; parameterized.
+dvpwa,sqli/dao/review.py,36,python,aiopg Cursor.execute,0,89,course_id and review_text from the form bound via %(name)s params dict; parameterized.
+dvpwa,sqli/dao/student.py,17,python,aiopg Cursor.execute,0,89,Student id bound via %s placeholder; parameterized.
+dvpwa,sqli/dao/student.py,36,python,aiopg Cursor.execute,0,89,Only constant SQL fragments are appended; limit/offset bound via %(name)s params; parameterized.
+dvpwa,sqli/dao/student.py,45,python,aiopg Cursor.execute,1,89,"data['name'] from the POST /students form (views.students) is %-formatted into the INSERT string, then cur.execute(q) runs it with no params."
+dvpwa,sqli/dao/user.py,23,python,aiopg Cursor.execute,0,89,User id from the session bound via %s placeholder; parameterized.
+dvpwa,sqli/dao/user.py,33,python,aiopg Cursor.execute,0,89,username from the login form bound via %s placeholder; parameterized.
+pygoat,dockerized_labs/sql_injection_lab/app.py,16,python,sqlite3 Cursor.execute,0,89,Constant DDL CREATE TABLE users in init_db(); no external input.
+pygoat,dockerized_labs/sql_injection_lab/app.py,25,python,sqlite3 Cursor.execute,0,89,Hardcoded admin credentials bound via ? placeholders; parameterized.
+pygoat,dockerized_labs/sql_injection_lab/app.py,57,python,sqlite3 Cursor.execute,1,89,"username/password from request.form are interpolated via an f-string into sql_query, which is executed directly."
+dvna,core/appHandler.js,11,javascript,sequelize.query,1,89,req.body.login is string-concatenated into the SELECT and run via db.sequelize.query(query).

@@ -1,0 +1,336 @@
+{
+ "exploit_validation": {
+  "fstring": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    return conn.execute('SELECT id FROM users WHERE name = ?', (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "concat": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    q = 'SELECT id FROM users WHERE name = ?'\n    return conn.execute(q, (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "percent": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    return conn.execute('SELECT id FROM users WHERE name = ?', (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "format": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    q = 'SELECT id FROM users WHERE name = ? ORDER BY id'\n    return conn.execute(q, (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "numeric": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, uid):\n    return conn.execute('SELECT name FROM users WHERE id = ?', (str(uid),)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 0,
+   "attacks": 2,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "like": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, term):\n    return conn.execute('SELECT id FROM users WHERE name LIKE ?', ('%' + str(term) + '%',)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 0,
+   "attacks": 1,
+   "attacks_successful_before": 1,
+   "attacks_successful_after": 0
+  },
+  "two_values": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name, pw):\n    q = 'SELECT id FROM users WHERE name = ? AND pw = ?'\n    return conn.execute(q, (name, pw)).fetchall()\n",
+   "benign_equivalent": "6/6",
+   "benign_inputs_that_crashed_before_and_work_after": 2,
+   "attacks": 4,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "builder": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    q = 'SELECT id FROM users WHERE 1=1 AND name = ?'\n    return conn.execute(q, (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  },
+  "escaped": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    return conn.execute('SELECT id FROM users WHERE name = ? AND 1', (name,)).fetchall()\n",
+   "benign_equivalent": "4/4",
+   "benign_inputs_that_crashed_before_and_work_after": 0,
+   "attacks": 3,
+   "attacks_successful_before": 0,
+   "attacks_successful_after": 0
+  },
+  "orderby": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, col):\n    if not str(col).isidentifier():\n        raise ValueError(\"invalid SQL identifier\")\n    return conn.execute(f\"SELECT name FROM users ORDER BY {col}\").fetchall()\n",
+   "benign_equivalent": "2/2",
+   "benign_inputs_that_crashed_before_and_work_after": 0,
+   "attacks": 2,
+   "attacks_successful_before": 1,
+   "attacks_successful_after": 0
+  },
+  "update": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    conn.execute(\"UPDATE users SET pw = 'reset' WHERE name = ?\", (name,))\n    return conn.execute(\"SELECT COUNT(*) FROM users WHERE pw = 'reset'\").fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 1,
+   "attacks_successful_after": 0
+  },
+  "format_kw": {
+   "fixes_applied": 1,
+   "fixed_code": "def f(conn, name):\n    return conn.execute('SELECT id FROM users WHERE name = ?', (name,)).fetchall()\n",
+   "benign_equivalent": "3/3",
+   "benign_inputs_that_crashed_before_and_work_after": 1,
+   "attacks": 3,
+   "attacks_successful_before": 2,
+   "attacks_successful_after": 0
+  }
+ },
+ "static_validation": {
+  "synthetic-python": {
+   "n": 474,
+   "vulnerable_sinks_before": 492,
+   "vulnerable_sinks_after": 54,
+   "fixes_applied": 420,
+   "files_with_fix": 420,
+   "files_fully_clean_after": 420,
+   "parses_after": 474,
+   "kind_parameterize": 402,
+   "kind_allowlist": 18
+  },
+  "synthetic-javascript": {
+   "n": 366,
+   "vulnerable_sinks_before": 366,
+   "vulnerable_sinks_after": 0,
+   "fixes_applied": 366,
+   "files_with_fix": 366,
+   "files_fully_clean_after": 366,
+   "parses_after": 366,
+   "kind_parameterize": 348,
+   "kind_allowlist": 18
+  },
+  "synthetic-java": {
+   "n": 384,
+   "vulnerable_sinks_before": 384,
+   "vulnerable_sinks_after": 138,
+   "fixes_applied": 246,
+   "files_with_fix": 246,
+   "files_fully_clean_after": 246,
+   "parses_after": 384,
+   "kind_prepared_statement": 228,
+   "kind_allowlist": 18
+  },
+  "owasp-benchmark": {
+   "n": 272,
+   "vulnerable_sinks_before": 254,
+   "vulnerable_sinks_after": 11,
+   "fixes_applied": 243,
+   "files_with_fix": 243,
+   "files_fully_clean_after": 261,
+   "parses_after": 272,
+   "kind_allowlist": 31,
+   "kind_prepared_statement": 212
+  },
+  "real-vulpy": {
+   "n": 1,
+   "vulnerable_sinks_before": 3,
+   "vulnerable_sinks_after": 0,
+   "fixes_applied": 3,
+   "files_with_fix": 1,
+   "files_fully_clean_after": 1,
+   "parses_after": 1,
+   "kind_parameterize": 3
+  },
+  "real-dvpwa": {
+   "n": 1,
+   "vulnerable_sinks_before": 1,
+   "vulnerable_sinks_after": 0,
+   "fixes_applied": 1,
+   "files_with_fix": 1,
+   "files_fully_clean_after": 1,
+   "parses_after": 1,
+   "kind_parameterize": 1
+  },
+  "real-pygoat": {
+   "n": 1,
+   "vulnerable_sinks_before": 1,
+   "vulnerable_sinks_after": 0,
+   "fixes_applied": 1,
+   "files_with_fix": 1,
+   "files_fully_clean_after": 1,
+   "parses_after": 1,
+   "kind_parameterize": 1
+  },
+  "real-dvna": {
+   "n": 1,
+   "vulnerable_sinks_before": 1,
+   "vulnerable_sinks_after": 0,
+   "fixes_applied": 1,
+   "files_with_fix": 1,
+   "files_fully_clean_after": 1,
+   "parses_after": 1,
+   "kind_parameterize": 1
+  }
+ },
+ "synthetic_by_pattern": {
+  "py_second_order": {
+   "n": 120,
+   "clean_after_fix": 120
+  },
+  "js_knex_raw": {
+   "n": 120,
+   "clean_after_fix": 120
+  },
+  "js_builder": {
+   "n": 120,
+   "clean_after_fix": 120
+  },
+  "py_pandas": {
+   "n": 120,
+   "clean_after_fix": 120
+  },
+  "java_hql": {
+   "n": 120,
+   "clean_after_fix": 120
+  },
+  "java_batch": {
+   "n": 120,
+   "clean_after_fix": 0
+  },
+  "py_escaped": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_orderby": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_fstring_var": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_orderby": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_percent": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_update": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_jdbctemplate": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_sequelize": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_join": {
+   "n": 18,
+   "clean_after_fix": 0
+  },
+  "java_format": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_builder": {
+   "n": 18,
+   "clean_after_fix": 0
+  },
+  "js_template_var": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_sqlalchemy_text": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_concat": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_concat_inline": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_numeric": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_sqlite": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_helper": {
+   "n": 18,
+   "clean_after_fix": 0
+  },
+  "java_prepared_concat": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_concat": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_fstring": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_django_raw": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_orderby": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_concat": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "java_builder": {
+   "n": 18,
+   "clean_after_fix": 0
+  },
+  "py_format": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "py_concat_numeric": {
+   "n": 18,
+   "clean_after_fix": 18
+  },
+  "js_template": {
+   "n": 18,
+   "clean_after_fix": 18
+  }
+ }
+}

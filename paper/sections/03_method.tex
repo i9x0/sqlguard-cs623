@@ -1,0 +1,74 @@
+\section{Methodology: The SQLGuard Framework}\label{sec:method}
+
+\textbf{Threat model.} The attacker controls HTTP inputs (parameters, headers, cookies, bodies), command-line or environment input, or data that was stored earlier and is later read back (second order). The attacker's goal is to change the syntactic structure of an SQL statement sent by the application. We assume that the application code and its database driver are not compromised.
+
+\input{sections/fig_arch}
+
+Fig.~\ref{fig:arch} shows the pipeline. A language front-end parses each file, tracks taint inside each function and finds every \emph{SQL sink}, i.e., a call that hands SQL text to a database API. For each sink it records how the SQL text was built, how strongly tainted the data reaching it is, and a program slice. The ML scorer rates the slice. The fusion step combines the two scores. Vulnerable sinks receive an automatic fix. At runtime a guard checks every statement before execution.
+
+\subsection{Static Front-Ends}
+\textbf{Taint lattice.} Every value carries a taint level $t \in \{$\emph{none} $<$ \emph{sanitized} $<$ \emph{unknown} $<$ \emph{param} $<$ \emph{source}$\}$. \emph{Source} marks direct user input (\texttt{request.args}, \texttt{getParameter}, \texttt{req.query}, \texttt{input()}). \emph{Param} marks a function parameter whose caller may pass user data. \emph{Sanitized} marks values that passed a cast (\texttt{int()}, \texttt{Integer.parseInt}) or a validation guard such as \texttt{if x not in ALLOWED: raise}. Taint propagates through assignments, string operations, containers and builders. Updates are \emph{strong} in straight-line code and \emph{weak} (merging) inside branches and loops. A variable overwritten with a constant on every path therefore becomes clean, while one assigned in a single branch stays tainted.
+
+\textbf{Precision features.} Branch conditions, ternaries and \texttt{switch} selectors whose operands are compile-time constants are folded, so infeasible paths are ignored. The Java front-end models \texttt{List}, \texttt{Map}, arrays and \texttt{StringBuilder} abstractly: \texttt{list.add(x); list.remove(0); list.get(1)} yields the taint of the element actually retrieved. Helper methods in the same file, including inner classes, get per-parameter summaries that record which arguments reach the return value. JavaScript callbacks inherit the environment of their enclosing function, which matches the scoping of Express handlers.
+
+\textbf{Sinks and constructions.} For each sink the front-end classifies how the SQL text was built: \emph{constant}, \emph{parameterized} (placeholders plus separate arguments), \emph{concat}, \emph{f-string}, \emph{format}, Python \emph{percent} formatting (not driver parameters), JavaScript \emph{template} literal, \emph{builder} (\texttt{+=}, \texttt{StringBuilder}, \texttt{join}) or \emph{unknown}. It also reports whether a tainted value lands in an \emph{identifier position} (after \texttt{ORDER BY}, \texttt{FROM}, \texttt{SELECT}, or before \texttt{ASC/DESC}), and whether manual quote escaping was applied. The static score $s$ is a lookup on construction and taint (Table~\ref{tab:score}).
+
+\begin{table}[t]
+\centering
+\caption{Static score $s$ by SQL construction and taint level.}
+\label{tab:score}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+construction & none & sanitized & unknown & param & source\\
+\midrule
+const. / parameterized & .02 & .02 & .02 & .02 & .02\\
+unresolved & .05 & .10 & .35 & .55 & .75\\
+dynamic (concat, f-str.) & .08 & .22 & .50 & .82 & .95\\
+\bottomrule
+\end{tabular}
+\\[2pt]\scriptsize Identifier position with taint $\ge$ param raises $s$ to at least .88.
+\end{table}
+
+\textbf{Program slice.} The ML model never sees the whole file. Its input is a \emph{backward slice}: the function signature, every statement that (transitively) defines a variable used in the SQL argument, the control statements that test those variables, and the sink statement. User-chosen identifiers are abstracted to \texttt{ID}. API names, SQL keywords, quotes and operators are kept, because they carry the evidence (e.g., \texttt{' " + ID + " '} next to \texttt{executeQuery}).
+
+\subsection{Learned Scorer and Fusion}
+Two model families score a slice with $m = P(\text{vulnerable}\mid\text{slice})$. The first is a \emph{classical} pipeline: the union of token 1--3-gram and character 3--5-gram TF-IDF features, fed to Logistic Regression (LR, the default), a calibrated linear SVM, or a Random Forest. The second is CodeBERT~\cite{feng2020codebert}, fine-tuned as a binary sequence classifier. The fusion is gated by static certainty:
+\begin{equation}
+h=\begin{cases} s & \text{SQL text constant or parameterized},\\ w\,s + (1-w)\,m & \text{otherwise,}\end{cases}
+\label{eq:fusion}
+\end{equation}
+with $w=0.5$ and decision threshold $h \ge 0.5$. The gate encodes a security argument: if no untrusted data can reach the SQL \emph{text}, no statistical evidence should override it. When the text is dynamic, the static score expresses how directly user input reaches it, and the model expresses whether the code \emph{looks like} the vulnerable or the safe variants seen in training (e.g., a validation guard that the rules do not recognize). With $w=0.5$, a direct-source flow ($s=.95$) is reported unless the model is confident that it is safe ($m<.05$). A parameter flow ($s=.82$) is reported when $m \ge .18$. Uncertain cases ($s=.50$) are decided by the model.
+
+\subsection{Automated Prevention}
+For each vulnerable sink, the fixer rebuilds the SQL text as a sequence of literal parts and value expressions. It resolves the SQL variable to its single string-building definition, plus any \texttt{+=} extensions, and parses \texttt{\%}-format, \texttt{.format()} and \texttt{String.format} strings. It then scans the text with value markers (Algorithm~\ref{alg:param}). The placeholder syntax follows the driver: \texttt{?} for sqlite3, JDBC, mysql (Node) and Sequelize; \texttt{\%s} for psycopg2, PyMySQL and Django; \texttt{\$n} for asyncpg and node-postgres; \texttt{:pN} for SQLAlchemy \texttt{text()} and JPA. In Java, a \texttt{Statement} sink becomes a \texttt{PreparedStatement} with \texttt{setObject} calls; the connection comes from the \texttt{createStatement()} receiver or from \texttt{Statement.getConnection()}. \texttt{JdbcTemplate} calls receive bind arguments, and JPA/Hibernate queries receive \texttt{setParameter}. Pre-existing placeholders are counted, so the new parameter indexes are correct. Manual quote escaping of a value that becomes a parameter is removed, which prevents double escaping. Every candidate patch is re-parsed and re-scanned and is accepted only if it is syntactically valid.
+
+\begin{algorithm}[t]
+\caption{Parameterizing a dynamically built query}
+\label{alg:param}
+\small
+\begin{algorithmic}[1]
+\Require parts $P=[(\text{lit},\ell)\mid(\text{expr},e)]$, placeholder function $\phi$
+\State $S \gets$ concatenation of $P$ with each $e_i$ replaced by a marker $\mu_i$
+\For{each token of $S$ (outside/inside quoted literals)}
+  \If{quoted literal $q$ contains markers}
+     \State emit $\phi(k)$; param$_k \gets$ concat(fixed text of $q$, $e_i$) \Comment{e.g. LIKE}
+  \ElsIf{bare marker $\mu_i$ after \texttt{IN (}}
+     \State mark as \emph{IN-list}; \Return no automatic fix
+  \ElsIf{bare marker in identifier position}
+     \State keep $e_i$, add guard \texttt{isidentifier}$(e_i)$ \Comment{allow-list}
+  \ElsIf{bare marker}
+     \State emit $\phi(k)$; param$_k \gets e_i$
+  \Else\ emit token (escape \texttt{\%} for \texttt{format} style)
+  \EndIf
+\EndFor
+\State \Return template, params, identifier guards
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Runtime Protection Layer}
+\texttt{GuardedConnection} wraps any DB-API~2.0 connection and inspects each statement in three stages, cheapest first. (1)~\emph{Skeleton allow-list}: literals, numbers and placeholders are replaced by \texttt{?}, and whitespace and case are normalized. In \emph{learn} mode the skeletons of legitimate traffic (e.g., a test suite or staging traffic) are recorded, in the spirit of AMNESIA and CANDID~\cite{halfond2005amnesia,bandhakavi2007candid}. A known skeleton is allowed at once, because an injection must change the structure~\cite{su2006essence}. (2)~Ten \emph{lexical heuristics} (tautologies, \texttt{UNION SELECT}, stacked statements, comment truncation, time delays, catalog probing, error-based functions, inline-comment obfuscation, \texttt{CHAR()} encoding, boolean probes) and a quote-imbalance check. (3)~A character 1--4-gram TF-IDF + LR \emph{classifier}. Stages 2 and 3 run on the \emph{literal-masked} query. Benign data such as \texttt{'tea; coffee -- union select'} sits inside a literal and never triggers them; an injection must break out of its literal and therefore always becomes visible. An unknown skeleton lowers the blocking threshold by 0.1. The modes are \emph{learn}, \emph{monitor} (log only) and \emph{enforce} (raise \texttt{SQLInjectionBlocked}).
+
+\subsection{Integration into the Secure Programming Workflow}
+The same core serves three shift-left points and one runtime point. The first is a VS Code extension that runs the scan on save, publishes diagnostics with the three scores, and offers the fix as a Quick Fix. The second is a pre-commit gate that scans the \emph{staged} version of the changed files. The third is a set of CI templates for GitHub Actions and GitLab that upload SARIF~2.1.0 (including the \texttt{fixes} objects) to code scanning and fail the build on high-severity findings. The runtime point is the guard, enabled per connection.

@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fine-tuned models (CodeBERT is ~500 MB); recreate with experiments/train_*.py
+models/
+
+# Scratch and regenerable output
+results/_*
+results/*.sqlite
+results/*.log
+paper/tools/_build/
+submission/
+
+# Course brief (not ours to redistribute)
+01_Course_Instructions/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.synctex.gz
+paper/_tmp*
+
+# Local secrets (PostgreSQL test password)
+experiments/config/
+*.env

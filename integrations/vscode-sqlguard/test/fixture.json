@@ -1,0 +1,101 @@
+{
+  "tool": "sqlguard",
+  "version": "1.0.0",
+  "findings": [
+    {
+      "file": "C:\\work\\app\\db.py",
+      "line": 12,
+      "col": 4,
+      "end_line": 12,
+      "end_col": 60,
+      "language": "python",
+      "rule_id": "SQLI-PY-FSTRING",
+      "severity": "high",
+      "message": "SQL query built with an f-string from user input",
+      "static_score": 0.9,
+      "ml_score": 0.87,
+      "hybrid_score": 0.89,
+      "decision": "vulnerable",
+      "fix": {
+        "start_line": 12,
+        "end_line": 12,
+        "replacement": "    cur.execute(\"SELECT * FROM users WHERE id = %s\", (user_id,))\n",
+        "explanation": "Use a parameterized query"
+      }
+    },
+    {
+      "file": "C:\\work\\app\\Repo.java",
+      "line": 20,
+      "col": 8,
+      "end_line": 22,
+      "end_col": 30,
+      "language": "java",
+      "rule_id": "SQLI-JAVA-CONCAT",
+      "severity": "medium",
+      "message": "String concatenation passed to Statement.executeQuery",
+      "static_score": 0.7,
+      "ml_score": 0.6,
+      "hybrid_score": 0.66,
+      "decision": "vulnerable",
+      "fix": {
+        "start_line": 20,
+        "end_line": 22,
+        "replacement": "        PreparedStatement ps = conn.prepareStatement(\"SELECT * FROM t WHERE name = ?\");\n        ps.setString(1, name);\n        ResultSet rs = ps.executeQuery();",
+        "explanation": "Switch to PreparedStatement"
+      }
+    },
+    {
+      "file": "C:\\work\\app\\web\\server.js",
+      "line": 5,
+      "col": 2,
+      "end_line": null,
+      "end_col": null,
+      "language": "javascript",
+      "rule_id": "SQLI-JS-TEMPLATE",
+      "severity": "low",
+      "message": "Template literal used in query()",
+      "static_score": 0.55,
+      "ml_score": 0.62,
+      "hybrid_score": 0.58,
+      "decision": "suspicious",
+      "fix": null
+    },
+    {
+      "file": "C:\\work\\app\\web\\api.ts",
+      "line": 40,
+      "col": 0,
+      "end_line": 40,
+      "end_col": 10,
+      "language": "typescript",
+      "rule_id": "SQLI-TS-CONCAT",
+      "severity": "high",
+      "message": "Low-confidence concatenation",
+      "static_score": 0.4,
+      "ml_score": 0.2,
+      "hybrid_score": 0.3,
+      "decision": "safe",
+      "fix": null
+    },
+    {
+      "file": "C:/WORK/app/db.py",
+      "line": 3,
+      "col": 0,
+      "end_line": 3,
+      "end_col": 0,
+      "language": "python",
+      "rule_id": "SQLI-PY-PERCENT",
+      "severity": "weird-value",
+      "message": "Percent-formatting in execute()",
+      "static_score": 0.8,
+      "ml_score": "not-a-number",
+      "hybrid_score": 0.75,
+      "decision": "vulnerable",
+      "fix": {
+        "start_line": 0,
+        "end_line": 0,
+        "replacement": "bad",
+        "explanation": "invalid line numbers must be dropped"
+      }
+    }
+  ]
+}

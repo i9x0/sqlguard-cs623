@@ -1,0 +1,167 @@
+\section{Results and Discussion of Experiments}\label{sec:results}
+
+We answer five research questions. \textbf{RQ1}: How well do the components detect SQLi on in-distribution and unseen code patterns? \textbf{RQ2}: How does SQLGuard compare with conventional analysers and with manual keyword review on real code? \textbf{RQ3}: When does the learned component help the static analysis? \textbf{RQ4}: Are the automatic fixes correct? \textbf{RQ5}: How accurate and how costly is the runtime guard? All experiments ran on one workstation (Ryzen~7 5700G, 32\,GB RAM, RTX~3060). The decision threshold is 0.5 everywhere, and every number below is produced by the scripts in the artifact (\texttt{experiments/}).
+
+\subsection{RQ1: Synthetic Corpus}
+Table~\ref{tab:syn} reports sample-level results. On the in-distribution test split, the static analyser, every ML model and both hybrids are perfect, and Bandit reaches F1 0.786 on the Python part. This result mainly shows that the components are consistent with the templates. The static rules and the generator were written by the same author, so the static result on synthetic code is optimistic (Sec.~\ref{sec:discussion}). The more informative split is \emph{unseen families}: the ten template families that no model saw during training. All models keep recall 1.0 there, but their precision drops on the unseen \emph{safe} families. These include the \texttt{isdigit} guard, generated \texttt{IN}-list placeholders, JPA and knex, which share surface tokens with vulnerable code. CodeBERT generalizes best among the pure models (F1 0.875, AUC 0.947), ahead of the linear SVM (0.850), LR (0.832) and Random Forest (0.771). A TF-IDF LR trained on whole snippets instead of slices reaches only 0.771, which supports slicing. In the evaluation harness, fusing the static score lifts LR to F1 0.924 and CodeBERT to 0.920. Semgrep's registry rules find only 40\% of the in-distribution vulnerabilities and 17\% of the unseen ones. Its JavaScript coverage is nearly empty, and most of its Python rules are tied to Flask/Django data-flow sources.
+
+\begin{table}[t]
+\centering
+\caption{RQ1: synthetic corpus (sample level). P = precision, R = recall.}
+\label{tab:syn}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Test} (990)} & \multicolumn{3}{c}{\textbf{Unseen families} (1{,}200)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Tool & P & R & F1 & P & R & F1\\
+\midrule
+Keyword review & .628 & .929 & .749 & .714 & .833 & .769\\
+Bandit B608 (Py only) & .733 & .846 & .786 & .500 & 1.00 & .667\\
+Semgrep OSS & .853 & .403 & .547 & .741 & .167 & .272\\
+\midrule
+ML: TF-IDF LR & 1.00 & 1.00 & 1.00 & .774 & 1.00 & .873\\
+ML: CodeBERT & 1.00 & 1.00 & 1.00 & .850 & 1.00 & .919\\
+SQLGuard static & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00\\
+Hybrid (static + LR) & 1.00 & 1.00 & 1.00 & .858 & 1.00 & .924\\
+Hybrid (static + CodeBERT) & 1.00 & 1.00 & 1.00 & .851 & 1.00 & .920\\
+\bottomrule
+\end{tabular}
+\\[2pt]\scriptsize Bandit: Python subset (450 / 480 samples). Unseen F1 of the stand-alone models on sink units: LR .832, SVM .850, RF .771, snippet-LR .771, CodeBERT .875.
+\end{table}
+
+\subsection{RQ2: OWASP Benchmark and Real Applications}
+\textbf{OWASP Benchmark} (Fig.~\ref{fig:bench}, Table~\ref{tab:bench}). The static front-end finds 254 of the 272 real vulnerabilities (TPR 0.934) and falls into 26 of the 232 traps (FPR 0.112), for a Benchmark score of 0.822. Semgrep reports 86\% of the vulnerabilities but also 62\% of the traps (score 0.244). Keyword review flags almost everything (score $-0.002$), which shows why the Benchmark punishes pattern matching. Most remaining static errors involve helper classes defined in \emph{other} files (\texttt{SeparateClassRequest}, \texttt{ThingInterface}), whose behaviour our intra-file analysis approximates conservatively.
+
+The ML models trained \emph{only} on synthetic slices do \emph{not} transfer to the Benchmark. LR flags 75\% of the traps, and CodeBERT drops to TPR 0.298 (score $-0.030$). This is the dataset-shift effect reported in the literature~\cite{chakraborty2022reveal,ding2025primevul}. The Benchmark's idioms (\texttt{java.util.Map} detours, \texttt{switch} on \texttt{charAt}, \texttt{new Test().doSomething(...)}) never occur in our templates. In this setting the gated fusion with LR stays close to the static result (0.814), but with CodeBERT it costs recall (0.291), because CodeBERT confidently outputs ``safe'' for unfamiliar code.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/benchmark_tpr_fpr.pdf}
+\caption{RQ2/RQ3: OWASP Benchmark v1.2, SQLi category (504 cases). *\,adapted = learned component trained on synthetic data plus the other four folds of a stratified 5-fold split.}
+\label{fig:bench}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{RQ2/RQ3: OWASP Benchmark SQLi (272 vulnerable, 232 safe).}
+\label{tab:bench}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+Tool & TP & FP & FN & TN & F1 & Score\\
+\midrule
+Keyword review & 241 & 206 & 31 & 26 & .670 & $-$.002\\
+Semgrep OSS & 234 & 143 & 38 & 89 & .721 & .244\\
+ML: LR (synthetic only) & 217 & 173 & 55 & 59 & .656 & .052\\
+ML: CodeBERT (synthetic only) & 81 & 76 & 191 & 156 & .378 & $-$.030\\
+SQLGuard static & 254 & 26 & 18 & 206 & .920 & .822\\
+Hybrid LR (synthetic only) & 252 & 26 & 20 & 206 & .916 & .814\\
+Hybrid CodeBERT (synthetic only) & 98 & 16 & 174 & 216 & .508 & .291\\
+\midrule
+ML: LR, adapted* & 224 & 108 & 48 & 124 & .742 & .358\\
+ML: CodeBERT, adapted* & 253 & 114 & 19 & 118 & .792 & .439\\
+Hybrid LR, adapted* & 254 & 20 & 18 & 212 & .930 & .848\\
+\textbf{Hybrid CodeBERT, adapted*} & \textbf{252} & \textbf{3} & \textbf{20} & \textbf{229} & \textbf{.956} & \textbf{.914}\\
+\bottomrule
+\end{tabular}
+\\[2pt]\scriptsize Score = TPR $-$ FPR (OWASP Benchmark scoring). *\,5-fold cross-validation, test fold never seen in training.
+\end{table}
+
+\textbf{Real applications} (Table~\ref{tab:real}). On the 46 hand-labelled sinks of vulpy, dvpwa, pygoat and DVNA, the static front-end finds all six vulnerabilities with two false positives. Both are sinks that format SQL from function parameters which, in the application, receive only hard-coded seed data. Bandit finds all five Python vulnerabilities but reports four false positives, because it flags formatting even when only constants are involved. Semgrep finds two (the pygoat f-string and DVNA's Sequelize query), and keyword review finds five, with ten false positives. The hybrid with LR removes one of the two static false positives without losing any vulnerability (F1 0.923). The hybrid with CodeBERT removes both false positives but misses vulpy's \texttt{\%}-formatted user-creation \texttt{INSERT} (F1 0.909).
+
+\begin{table}[t]
+\centering
+\caption{RQ2: real applications, 46 SQL sinks (6 vulnerable).}
+\label{tab:real}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+Tool & TP & FP & FN & TN & P & R & F1\\
+\midrule
+Keyword review & 5 & 10 & 1 & 30 & .333 & .833 & .476\\
+Semgrep OSS & 2 & 0 & 4 & 40 & 1.00 & .333 & .500\\
+Bandit B608 (45 Py sinks) & 5 & 4 & 0 & 36 & .556 & 1.00 & .714\\
+ML: CodeBERT & 5 & 5 & 1 & 35 & .500 & .833 & .625\\
+ML: TF-IDF LR & 5 & 3 & 1 & 37 & .625 & .833 & .714\\
+SQLGuard static & 6 & 2 & 0 & 38 & .750 & 1.00 & .857\\
+Hybrid (static + CodeBERT) & 5 & 0 & 1 & 40 & 1.00 & .833 & .909\\
+\textbf{Hybrid (static + LR)} & \textbf{6} & \textbf{1} & \textbf{0} & \textbf{39} & \textbf{.857} & \textbf{1.00} & \textbf{.923}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: When Does Learning Help?}
+To test whether a small amount of in-domain data unlocks the learned component, we split the Benchmark into five stratified folds. For each fold, the model is trained on the synthetic training units plus the Benchmark slices of the other four folds and is then evaluated on the held-out fold. Neither the static rules nor the fusion weight changes. In this setting, the adapted models alone are still weak (score 0.358 for LR, 0.439 for CodeBERT): without the static evidence they cannot tell which of two near-identical slices is the trap. Fused with the static score, however, they solve exactly the cases the static analysis gets wrong. The adapted CodeBERT hybrid removes 23 of the 26 static false positives at a cost of two missed vulnerabilities. Its FPR falls from 11.2\% to 1.3\% and its Benchmark score rises from 0.822 to \textbf{0.914} (precision 0.988, F1 0.956). The adapted LR hybrid improves more modestly (0.848). This is the main result of the paper. The two sources of evidence are complementary. The static analysis provides recall and certainty about which values reach the SQL text. The model learns the project-specific idioms, such as helper classes that return constants, that a rule-based analysis would need cross-file modelling to resolve.
+
+Fig.~\ref{fig:sweep} shows the role of the weight $w$ for the \emph{non-adapted} models. With $w \ge 0.6$ the hybrid equals the static result, because a static score of 0.82 or more cannot be pulled below 0.5. At $w=0.5$ the model can veto only parameter-level flows. At smaller $w$ the out-of-domain model dominates and harms the result. We therefore keep $w=0.5$ as the default: it lets a model that has seen in-domain data correct the static analysis (RQ3) while capping the damage a mismatched model can do.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/weight_sweep.pdf}
+\caption{RQ3: Benchmark score of the hybrid as a function of the static weight $w$ (models trained on synthetic data only).}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{RQ4: Automated Prevention}
+\textbf{Exploit-based validation.} We wrote 12 executable vulnerable Python functions covering f-string, concatenation, \texttt{\%}, \texttt{.format} (positional and keyword), numeric context, LIKE, two values, incremental building, quote escaping, \texttt{ORDER BY} and \texttt{UPDATE}. Each was attacked with 33 payloads against an SQLite database before and after the automatic fix. Before the fix, 19 attacks changed the query's result; the others raised an SQL error or returned nothing extra. After the fix, \textbf{none} did. On benign inputs the fixed functions return exactly the original results in all cases. In nine cases a benign input that \emph{crashed} the vulnerable version (e.g., the name \texttt{O'Brien}) now works, so parameterization also fixes a functional bug. An earlier version of the fixer kept the manual \texttt{replace("'", "''")} in front of a bound parameter, and the escaping case returned wrong results for \texttt{O'Brien} (3/4 benign cases equal). The fixer now removes such escaping, and all four cases are equal.
+
+\textbf{Static validation} (Table~\ref{tab:fix}). For every vulnerable sample we apply the fixes, re-parse the file and re-scan it. Every patched file parses. All 366 vulnerable JavaScript samples, 420 of 474 Python samples and 246 of 384 Java samples become clean. The unfixed cases are deliberate refusals rather than wrong patches. They comprise Java \texttt{addBatch}, which would require restructuring the batch, queries built conditionally inside \texttt{if} blocks, \texttt{" ".join} lists, SQL built inside a helper function, and \texttt{StringBuilder} chains. All of them are still \emph{reported} with guidance. On the OWASP Benchmark, 243 of the 254 detected vulnerable sinks were fixed. In 212 cases the fix rewrote the call to a \texttt{PreparedStatement} (with correct indexes next to pre-existing \texttt{?} markers), to \texttt{JdbcTemplate} bind arguments or to \texttt{batchUpdate(sql, List<Object[]>)}. The other 31 are \texttt{prepareCall("\{call " + bar + "\}")}, where the input is the \emph{procedure name}: here the fixer adds an identifier guard. An earlier version bound the name as a \texttt{?} parameter. That patch parsed and re-scanned clean, but it is not valid JDBC, which shows that syntactic validation alone is not enough. The remaining 11 are \texttt{addBatch} calls. All six vulnerabilities in the real applications were fixed, e.g., DVNA's Sequelize query, whose SQL text became \texttt{'... WHERE login=?'}, with \texttt{replacements: [req.body.login]} inserted into its existing options object.
+
+\begin{table}[t]
+\centering
+\caption{RQ4: static validation of automatic fixes (vulnerable inputs only).}
+\label{tab:fix}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Corpus & Files & Vuln.\ sinks before & after & Files clean\\
+\midrule
+Synthetic Python & 474 & 492 & 54 & 420\\
+Synthetic Java & 384 & 384 & 138 & 246\\
+Synthetic JavaScript & 366 & 366 & 0 & 366\\
+OWASP Benchmark (true cases) & 272 & 254 & 11 & 261\\
+Real apps (4 projects) & 4 & 6 & 0 & 4\\
+\bottomrule
+\end{tabular}
+\\[2pt]\scriptsize All patched files re-parse. Benchmark ``clean'' includes 18 true cases that were not detected and therefore not changed.
+\end{table}
+
+\subsection{RQ5: Runtime Protection and Overhead}
+Fig.~\ref{fig:guard} and Table~\ref{tab:guard} report the runtime test split: 2{,}364 statements, of which 1{,}149 are attacks. The two attack families \emph{error-based} and \emph{obfuscated} are unseen by the ML model. The pure skeleton allow-list (AMNESIA-style) catches every attack but blocks every legitimate query whose shape was not observed during learning (FPR 0.332). The lexical heuristics on the masked query reach F1 0.997 with no false positives. They miss 7 tautologies of the form \texttt{' OR col LIKE '\%}, and because they were refined on this corpus the number is optimistic. The ML classifier on the masked view detects 99.6\% of the attacks, including 99\% of the unseen error-based family, and adds the cases the heuristics miss. The full guard detects \textbf{all} 1{,}149 attacks. All of its false positives (40 statements) come from a single never-seen benign template that the classifier scores at 0.66; no query of a learned shape and no escaped-payload query is blocked.
+
+The \emph{masked view} is essential. A classifier trained on the raw query text blocks 100\% of the benign queries whose \emph{data} is a correctly escaped attack string (e.g., a user who types \texttt{x' OR '1'='1} into a search box of a safe application). The masked-view classifier blocks none of them (FPR 0.263 vs.\ 0.033 overall). End to end on PostgreSQL~16, the guard stopped the tautology \texttt{x' OR '1'='1} that, on an unprotected connection, returned all 1{,}000 user rows.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/guard_families.pdf}
+\caption{RQ5: fraction of statements blocked per guard configuration and query family (green = correct behaviour). Left of the line: benign families, where 0 is desired; right: attack families, where 1 is desired. *\,family unseen by the ML model.}
+\label{fig:guard}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{RQ5: runtime guard on 2{,}364 test statements.}
+\label{tab:guard}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Configuration & P & R & FPR & F1\\
+\midrule
+Skeleton allow-list only & .740 & 1.00 & .332 & .851\\
+Heuristics only (masked) & 1.00 & .994 & .000 & .997\\
+ML only, raw text (ablation) & .778 & .977 & .263 & .867\\
+ML only, masked view & .966 & .997 & .033 & .981\\
+Full guard & .966 & 1.00 & .033 & .983\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Overhead.} For a learned shape the guard costs 4.8\,$\mu$s per query (skeleton plus set lookup). A statement of unknown shape additionally pays the heuristics (27\,$\mu$s) and one classifier call (0.4--0.5\,ms in scikit-learn). On a 3{,}000-query workload (lookups, LIKE searches, updates), the median of five interleaved runs was 378.9 vs.\ 401.8\,$\mu$s per query on SQLite (+6.0\%) and 826.7 vs.\ 872.9\,$\mu$s on PostgreSQL over localhost (+5.6\%). These end-to-end differences are of the same order as the run-to-run variation (an earlier run measured +1.1\% on PostgreSQL), and they are an upper bound on the guard's own 4.8\,$\mu$s. For comparison, parse-tree validation reported about 3\,ms per query~\cite{buehrer2005parse}.
+
+\textbf{Development-time cost.} Static analysis of the 504 Benchmark files (45{,}280 lines) took 3.3\,s (about 13.8k lines/s, single thread). TF-IDF scoring took 0.27\,s and CodeBERT scoring 3.1\,s on the GPU. On the synthetic corpus (2{,}190 files), SQLGuard took 3.8\,s for analysis plus 0.8\,s for LR, compared with 59\,s for Semgrep (including rule download and start-up) and 1.8\,s for Bandit. Training takes about 1\,s for LR and 103\,s for CodeBERT. The default configuration (static + LR on the CPU) is therefore fast enough for scan-on-save and pre-commit use, and CodeBERT is better suited to CI.

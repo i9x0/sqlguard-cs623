@@ -1,0 +1,131 @@
+{
+  "name": "sqlguard",
+  "displayName": "SQLGuard - SQL Injection Detector",
+  "description": "Hybrid static-analysis + ML SQL-injection detection with automatic fixes for Python, Java, JavaScript and TypeScript.",
+  "version": "1.0.0",
+  "publisher": "cs623",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "security",
+    "sql injection",
+    "sast",
+    "devsecops"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:javascript",
+    "onLanguage:typescript"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sqlguard.scanFile",
+        "title": "Scan Current File",
+        "category": "SQLGuard"
+      },
+      {
+        "command": "sqlguard.scanWorkspace",
+        "title": "Scan Workspace",
+        "category": "SQLGuard"
+      },
+      {
+        "command": "sqlguard.fixFile",
+        "title": "Fix All in File",
+        "category": "SQLGuard"
+      },
+      {
+        "command": "sqlguard.showOutput",
+        "title": "Show Output",
+        "category": "SQLGuard"
+      },
+      {
+        "command": "sqlguard.clear",
+        "title": "Clear Findings",
+        "category": "SQLGuard"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "sqlguard.scanFile",
+          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript|typescript|javascriptreact|typescriptreact)$/",
+          "group": "sqlguard@1"
+        },
+        {
+          "command": "sqlguard.fixFile",
+          "when": "resourceScheme == file && editorLangId =~ /^(python|java|javascript|typescript|javascriptreact|typescriptreact)$/",
+          "group": "sqlguard@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SQLGuard",
+      "properties": {
+        "sqlguard.pythonPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Python interpreter used to run `python -m sqlguard`. Leave empty to use the workspace `.venv` (or `venv`) if present, otherwise `python` from PATH. Supports `${workspaceFolder}`.",
+          "scope": "machine-overridable"
+        },
+        "sqlguard.srcPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/src",
+          "markdownDescription": "Directory that contains the `sqlguard` package. It is prepended to `PYTHONPATH` so `-m sqlguard` resolves. Relative paths are resolved against the workspace folder. Clear it if SQLGuard is pip-installed.",
+          "scope": "resource"
+        },
+        "sqlguard.cwd": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Working directory for the CLI. Empty = the workspace folder. Supports `${workspaceFolder}`.",
+          "scope": "resource"
+        },
+        "sqlguard.threshold": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "markdownDescription": "Only show findings whose `hybrid_score` is at or above this value (0 shows everything).",
+          "scope": "resource"
+        },
+        "sqlguard.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan supported files automatically when they are saved (debounced).",
+          "scope": "resource"
+        },
+        "sqlguard.scanOnOpen": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also scan supported files when they are opened.",
+          "scope": "resource"
+        },
+        "sqlguard.debounceMs": {
+          "type": "number",
+          "default": 600,
+          "minimum": 0,
+          "description": "Delay in milliseconds after a save before the scan starts; repeated saves restart the timer.",
+          "scope": "resource"
+        },
+        "sqlguard.timeoutMs": {
+          "type": "number",
+          "default": 120000,
+          "minimum": 1000,
+          "description": "Kill the SQLGuard process if a single scan or fix takes longer than this (milliseconds).",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/parse.test.js && node test/cli.test.js"
+  }
+}

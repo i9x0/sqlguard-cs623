@@ -1,0 +1,43 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=5mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=#1, inner sep=2pt},
+  box/.default=20mm, arr/.style={-{Stealth[length=1.8mm]}, semithick}]
+% ---------------- development time
+\node[box=17mm, fill=gray!12] (src) {Python / Java /\\JavaScript source};
+\node[box=25mm, fill=blue!10, right=of src] (fe) {\textbf{Front-end}\\AST, taint lattice,\\constants, collections,\\method summaries};
+\node[box=20mm, fill=blue!10, right=9mm of fe, yshift=7mm] (st) {static score $s$\\(construction $\times$ taint)};
+\node[box=20mm, fill=blue!10, right=9mm of fe, yshift=-7mm] (sl) {backward\\program slice};
+\node[box=21mm, fill=orange!18, right=of sl] (ml) {\textbf{ML scorer} $m$\\TF-IDF LR /\\CodeBERT};
+\node[box=21mm, fill=green!14, right=29mm of st] (fu) {\textbf{Fusion} $h$\\gated by static\\certainty (Eq.~1)};
+\node[box=24mm, fill=green!14, right=of fu] (fx) {\textbf{Fixer}\\placeholders, Prepared-\\Statement, allow-list};
+\node[box=20mm, fill=gray!12, below=5mm of fx] (wf) {VS Code $\cdot$ pre-commit\\CI (SARIF 2.1.0)};
+\draw[arr] (src) -- (fe);
+\draw[arr] (fe.east) -- ++(4mm,0) |- (st.west);
+\draw[arr] (fe.east) -- ++(4mm,0) |- (sl.west);
+\draw[arr] (sl) -- (ml);
+\draw[arr] (st) -- (fu);
+\draw[arr] (ml.east) -| (fu.south);
+\draw[arr] (fu) -- (fx);
+\draw[arr] (fx) -- (wf);
+% ---------------- run time
+\node[box=17mm, fill=gray!12, below=21mm of src] (app) {running\\application};
+\node[box=24mm, fill=red!10, right=8mm of app] (g1) {\textbf{1} skeleton\\allow-list (learned)};
+\node[box=24mm, fill=red!10, right=8mm of g1] (g2) {\textbf{2} heuristics on\\literal-masked SQL};
+\node[box=24mm, fill=red!10, right=8mm of g2] (g3) {\textbf{3} ML classifier on\\literal-masked SQL};
+\node[box=20mm, fill=gray!12, right=8mm of g3] (db) {PostgreSQL / MySQL\\/ SQLite};
+\draw[arr] (app) -- node[above]{SQL} (g1);
+\draw[arr] (g1) -- node[above]{new} (g2);
+\draw[arr] (g2) -- (g3);
+\draw[arr] (g3) -- node[above]{allow} (db);
+\draw[arr] (g1.north) -- ++(0,3mm) -| node[pos=0.25, above]{known shape: allow ($\approx$5\,$\mu$s)} (db.north);
+% ---------------- frames
+\begin{scope}[on background layer]
+\end{scope}
+\node[anchor=north west, font=\sffamily\scriptsize\itshape] at ($(src.north west)+(0,6mm)$) {development time (per SQL sink)};
+\node[anchor=north west, font=\sffamily\scriptsize\itshape] at ($(app.north west)+(0,9mm)$) {run time (GuardedConnection: learn / monitor / enforce)};
+\draw[densely dashed, gray] ($(app.north west)+(-2mm,11mm)$) -- ($(db.north east)+(2mm,11mm)$);
+\end{tikzpicture}
+\caption{SQLGuard architecture. Top: for every SQL sink, static and learned evidence are fused, and findings come with a validated fix that is delivered to the IDE, pre-commit and CI stages. Bottom: the runtime guard checks each statement in three stages, cheapest first, before it reaches the database.}
+\label{fig:arch}
+\end{figure*}

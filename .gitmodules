@@ -1,0 +1,15 @@
+[submodule "external/BenchmarkJava"]
+	path = external/BenchmarkJava
+	url = https://github.com/OWASP-Benchmark/BenchmarkJava
+[submodule "external/vulpy"]
+	path = external/vulpy
+	url = https://github.com/fportantier/vulpy
+[submodule "external/dvpwa"]
+	path = external/dvpwa
+	url = https://github.com/anxolerd/dvpwa
+[submodule "external/pygoat"]
+	path = external/pygoat
+	url = https://github.com/adeyosemanputra/pygoat
+[submodule "external/dvna"]
+	path = external/dvna
+	url = https://github.com/appsecco/dvna
