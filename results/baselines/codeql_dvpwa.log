@@ -1,0 +1,50 @@
+# corpus=dvpwa language=python source_root=external\dvpwa
+$ ~\tools\codeql\codeql.exe database create ~\tools\codeql_dbs\dvpwa --language=python --source-root=external\dvpwa --overwrite --threads=0
+[2026-12-03 19:28:08] [build-stdout] INFO: The Python extractor has recently stopped extracting the standard library by default. If you encounter problems, please let us know by submitting an issue to https://github.com/github/codeql. It is possible to re-enable extraction of the standard library by setting the environment variable CODEQL_EXTRACTOR_PYTHON_EXTRACT_STDLIB.
+[2026-12-03 19:28:09] [build-stdout] [INFO] Extraction will use the Python 3 standard library.
+[2026-12-03 19:28:09] [build-stdout] [INFO] Python extractor version 7.2.1
+[2026-12-03 19:28:10] [build-stdout] [INFO] [1] Extracted file external\dvpwa\run.py in 66ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [8] Extracted file external\dvpwa\sqli\dao\__init__.py in 14ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [7] Extracted folder external\dvpwa\sqli\dao in 11ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [2] Extracted file external\dvpwa\sqli\dao\course.py in 79ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [1] Extracted file external\dvpwa\sqli\dao\mark.py in 75ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [2] Extracted folder external\dvpwa\sqli\schema in 3ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [5] Extracted file external\dvpwa\sqli\dao\review.py in 71ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [5] Extracted folder external\dvpwa\sqli\services in 6ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [2] Extracted file external\dvpwa\sqli\services\__init__.py in 17ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [13] Extracted file external\dvpwa\sqli\schema\__init__.py in 22ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [8] Extracted file external\dvpwa\sqli\schema\config.py in 39ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [8] Extracted folder external\dvpwa\sqli\utils in 3ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [6] Extracted file external\dvpwa\sqli\dao\user.py in 78ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [13] Extracted file external\dvpwa\sqli\utils\__init__.py in 17ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [13] Extracted folder external\dvpwa\sqli in 3ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [13] Extracted module sys in 2ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [6] Extracted file external\dvpwa\sqli\__init__.py in 10ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [4] Extracted file external\dvpwa\sqli\dao\student.py in 93ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [6] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\logging in 4ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [7] Extracted file external\dvpwa\sqli\schema\forms.py in 55ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [1] Extracted file external\dvpwa\sqli\services\redis.py in 64ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [12] Extracted file external\dvpwa\sqli\services\db.py in 64ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [2] Extracted file external\dvpwa\sqli\utils\jinja2.py in 52ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [10] Extracted file external\dvpwa\sqli\routes.py in 91ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [3] Extracted file external\dvpwa\sqli\app.py in 173ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [5] Extracted file external\dvpwa\sqli\utils\auth.py in 80ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [11] Extracted file external\dvpwa\sqli\middlewares.py in 126ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [8] Extracted file external\dvpwa\sqli\views.py in 152ms
+[2026-12-03 19:28:10] [build-stdout] [INFO] [14] Extracted module itertools in 7ms
+[2026-12-03 19:28:11] [build-stderr] Scanning for files in external\dvpwa...
+[2026-12-03 19:28:11] [build-stdout] [2026-12-03 19:28:11] [build-stderr] WARNING: A restricted method in java.lang.System has been called
+[2026-12-03 19:28:11] [build-stdout] [2026-12-03 19:28:11] [build-stderr] WARNING: java.lang.System::load has been called by com.semmle.util.files.SubstResolver in an unnamed module (file:/~/tools/codeql/yaml/tools/yaml-extractor.jar)
+[2026-12-03 19:28:11] [build-stdout] [2026-12-03 19:28:11] [build-stderr] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-03 19:28:11] [build-stdout] [2026-12-03 19:28:11] [build-stderr] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+Finished writing database (relations: 120.76 KiB; string pool: 2.08 MiB).
+TRAP import complete (2.6s).
+Successfully created database at ~\tools\codeql_dbs\dvpwa.
+$ ~\tools\codeql\codeql.exe database analyze ~\tools\codeql_dbs\dvpwa codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=results\baselines\codeql_dvpwa.sarif --threads=0 --sarif-category=dvpwa
+[34/52] Loaded ~\tools\codeql\qlpacks\codeql\python-queries\1.9.2\Diagnostics\ExtractedFiles.qlx.
+[37/52] Loaded ~\tools\codeql\qlpacks\codeql\python-queries\1.9.2\Diagnostics\ExtractionWarnings.qlx.
+Starting evaluation of codeql\python-queries\Diagnostics\ExtractionWarnings.ql.
+Starting evaluation of codeql\python-queries\Diagnostics\ExtractedFiles.ql.
+[1/52 eval 816ms] Evaluation done; writing results to codeql\python-queries\Diagnostics\ExtractedFiles.bqrs.
+[2/52 eval 866ms] Evaluation done; writing results to codeql\python-queries\Diagnostics\ExtractionWarnings.bqrs.
+Interpreting results.

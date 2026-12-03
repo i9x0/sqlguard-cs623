@@ -18,18 +18,24 @@ det = json.load(open(os.path.join(ROOT, "results", "detection.json")))
 rg = json.load(open(os.path.join(ROOT, "results", "runtime_guard.json")))
 
 # ---------------- Fig: OWASP Benchmark TPR / FPR per tool
-B = det["B"]
-order = [("grep_review", "Keyword review"), ("semgrep", "Semgrep (OSS)"), ("ml_lr", "ML: TF-IDF LR"),
+B = dict(det["B"])
+cq_path = os.path.join(ROOT, "results", "codeql_eval.json")
+if os.path.exists(cq_path):
+    cq = json.load(open(cq_path))["B"]
+    B["codeql"] = cq["codeql"]
+    B["codeql_taint_only"] = cq["codeql_taint_only"]
+order = [("grep_review", "Keyword review"), ("codeql", "CodeQL (all SQLi rules)"), ("semgrep", "Semgrep (OSS)"),
+         ("codeql_taint_only", "CodeQL (taint query)"), ("ml_lr", "ML: TF-IDF LR"),
          ("ml_codebert", "ML: CodeBERT"), ("static", "SQLGuard static"), ("hybrid_lr", "Hybrid (LR)"),
          ("hybrid_codebert", "Hybrid (CodeBERT)"), ("hybrid_lr_adapted (5-fold CV)", "Hybrid LR, adapted*"),
          ("hybrid_codebert_adapted (5-fold CV)", "Hybrid CodeBERT, adapted*")]
 order = [(k, n) for k, n in order if k in B]
-fig, ax = plt.subplots(figsize=(3.45, 2.5))
+fig, ax = plt.subplots(figsize=(3.45, 2.85))
 y = range(len(order))
 ax.barh([i + 0.2 for i in y], [B[k]["recall"] for k, _ in order], height=0.38, color=C_OURS, label="TPR (recall)")
 ax.barh([i - 0.2 for i in y], [B[k]["fpr"] for k, _ in order], height=0.38, color=C_ML, label="FPR")
 for i, (k, _) in enumerate(order):
-    ax.text(1.01, i, f"{B[k]['benchmark_score']:+.2f}", va="center", fontsize=6.5)
+    ax.text(1.01, i, f"{B[k]['benchmark_score']:+.3f}", va="center", fontsize=6.5)
 ax.set_yticks(list(y))
 ax.set_yticklabels([n for _, n in order])
 ax.set_xlim(0, 1.14)

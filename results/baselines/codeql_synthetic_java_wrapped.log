@@ -1,0 +1,42 @@
+# corpus=synthetic_java_wrapped language=java source_root=~\tools\codeql_dbs\_src_synthetic_java_wrapped
+$ ~\tools\codeql\codeql.exe database create ~\tools\codeql_dbs\synthetic_java_wrapped --language=java --source-root=~\tools\codeql_dbs\_src_synthetic_java_wrapped --overwrite --threads=0 --build-mode=none
+[2026-12-03 19:33:04] [build-stdout] [2026-12-03 19:33:04] Extracting Java with build-mode=none.
+[2026-12-03 19:33:04] [build-stdout] [2026-12-03 19:33:04] No usable build tool found. Neither JDK version recommendation nor precise dependency recommendations will be available.
+[2026-12-03 19:33:04] [build-stdout] [2026-12-03 19:33:04] No specific JDK inferred from the project being analysed; using the java on the PATH
+[2026-12-03 19:33:04] [build-stdout] [2026-12-03 19:33:04] No specific JDK inferred from the project being analysed, and no java on the PATH; falling back to a minimal JDK
+[2026-12-03 19:33:05] [build-stdout] [2026-12-03 19:33:05] [autobuild] Scanning for files in ~\tools\codeql_dbs\_src_synthetic_java_wrapped...
+[2026-12-03 19:33:46] [build-stderr] Scanning for files in ~\tools\codeql_dbs\_src_synthetic_java_wrapped...
+[2026-12-03 19:33:46] [build-stderr] Scanning for files in ~\tools\codeql_dbs\_src_synthetic_java_wrapped...
+Finished writing database (relations: 1.07 MiB; string pool: 2.78 MiB).
+TRAP import complete (5.8s).
+Successfully created database at ~\tools\codeql_dbs\synthetic_java_wrapped.
+$ ~\tools\codeql\codeql.exe database analyze ~\tools\codeql_dbs\synthetic_java_wrapped codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=results\baselines\codeql_synthetic_java_wrapped.sarif --threads=0 --sarif-category=synthetic_java_wrapped
+[33/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Security\CWE\CWE-209\SensitiveDataExposureThroughErrorMessage.qlx.
+[49/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Security\CWE\CWE-829\InsecureDependencyResolution.qlx.
+[97/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Diagnostics\ExtractionErrors.qlx.
+[98/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Diagnostics\ExtractionWarnings.qlx.
+[100/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Diagnostics\SuccessfullyExtractedFiles.qlx.
+[106/124] Loaded ~\tools\codeql\qlpacks\codeql\java-queries\1.12.2\Telemetry\ExtractorInformation.qlx.
+Starting evaluation of codeql\java-queries\Diagnostics\ExtractionErrors.ql.
+Starting evaluation of codeql\java-queries\Diagnostics\SuccessfullyExtractedFiles.ql.
+Starting evaluation of codeql\java-queries\Diagnostics\ExtractionWarnings.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-209\SensitiveDataExposureThroughErrorMessage.ql.
+[1/124 eval 1.1s] Evaluation done; writing results to codeql\java-queries\Diagnostics\ExtractionWarnings.bqrs.
+[2/124 eval 1.1s] Evaluation done; writing results to codeql\java-queries\Diagnostics\ExtractionErrors.bqrs.
+[4/124 eval 1.9s] Evaluation done; writing results to codeql\java-queries\Diagnostics\SuccessfullyExtractedFiles.bqrs.
+[24/124 eval 3.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-209\SensitiveDataExposureThroughErrorMessage.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-829\InsecureDependencyResolution.ql.
+[98/124 eval 6ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-829\InsecureDependencyResolution.bqrs.
+Starting evaluation of codeql\java-queries\Telemetry\ExtractorInformation.ql.
+[108/124 eval 32ms] Evaluation done; writing results to codeql\java-queries\Telemetry\ExtractorInformation.bqrs.
+Interpreting results.
+  - Java analysis found no usable build tool (1 result):
+    * Because no usable build tool (Gradle, Maven, etc) was found, build scripts could not be queried for guidance about the appropriate JDK version for the code being extracted, or precise dependency information. The default JDK will be used, and external dependencies will be inferred from the Java package names used.
+  - Java analysis used the system default JDK (1 result):
+    * Java analysis used the system default JDK.
+  - Java analysis with build-mode 'none' completed (1 result):
+    * Java analysis with build-mode 'none' completed.
+    * Scanning Java code completed successfully, but the scan encountered issues. This may be caused by problems identifying dependencies or use of generated source code. Some metrics of the database quality are: Percentage of calls with call target: 74 % (threshold 85 %). Percentage of expressions with known type: 87 % (threshold 85 %). Ideally these metrics should be above their thresholds. Addressing these issues is advisable to avoid false-positives or missing results. If they cannot be addressed, consider scanning Java using either the `autobuild` or `manual` [build modes](https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/codeql-code-scanning-for-compiled-languages#comparison-of-the-build-modes).
+    * Because there was no JDK available on the host system, Java analysis used a minimal JDK shipped with CodeQL. This JDK is missing some optional components, such as less-common standard library modules, and may be the wrong version for the source code being extracted. This means some Java may be wrongly extracted. Consider ensuring an appropriate `java` binary is available.
+  - Java was extracted with build-mode set to 'none' (1 result):
+    * Java was extracted with build-mode set to 'none'. This means that all Java source in the working directory will be scanned, with build tools such as Maven and Gradle only contributing information about external dependencies.

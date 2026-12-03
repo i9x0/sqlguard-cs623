@@ -55,12 +55,19 @@ The CodeBERT checkpoint is written to `models/codebert-sqli/`. It is not in the 
 | Paper section | Command | Output | Time |
 |---|---|---|---|
 | RQ1–RQ3 (detection, baselines, domain adaptation) | `.venv\Scripts\python experiments\eval_detection.py` | `results/detection.json`, `results/tables/detection_*.csv` | ~20 min (5 CodeBERT fine-tunes) |
-| CodeQL baseline | `.venv\Scripts\python experiments\eval_codeql.py` | `results/codeql_eval.json` | see the script header |
+| CodeQL baseline | `.venv\Scripts\python experiments\eval_codeql.py --run` | `results/codeql_eval.json`, `results/tables/codeql.csv`, `results/baselines/codeql_*.sarif`, `codeql_runs.json` | ~14 min with `--run` (OWASP Benchmark alone 454.6 s: 409.6 s database creation, 45.0 s analysis); seconds without it |
 | RQ4 (automatic fixes) | `.venv\Scripts\python experiments\eval_autofix.py` | `results/autofix.json`, `results/autofix_examples.md` | ~3 min |
 | RQ5 (runtime guard) | see below | `results/runtime_guard.json` | ~5 min |
 | Figures | `.venv\Scripts\python experiments\make_figures.py` | `paper/figures/*.pdf` | seconds |
 
 Set `SQLGUARD_CV_CODEBERT=0` before `eval_detection.py` to skip the CodeBERT cross-validation if you have no GPU.
+
+The CodeQL baseline needs the CodeQL bundle (CLI plus its standard query packs; version 2.27.6 was used), installed outside the project. The script finds it through the `CODEQL` environment variable, then `codeql` on the `PATH`, then `~/tools/codeql/codeql`. Databases go to `CODEQL_DB_DIR` (default `~/tools/codeql_dbs`, also outside the project). With `--run`, every database is created again (Java with `--build-mode=none`, so nothing is built) and analysed with the `security-extended` suites. Without `--run`, the saved SARIF files in `results/baselines/` are scored again, and CodeQL only runs for a corpus whose SARIF file is missing. The script calls `codeql version` in both cases, so CodeQL has to be installed either way. On the Benchmark, database creation also infers and fetches the external Java libraries, so the first run needs internet access.
+
+```powershell
+$env:CODEQL = "$HOME\tools\codeql\codeql.exe"   # only if codeql is not on the PATH
+.venv\Scripts\python experiments\eval_codeql.py --run
+```
 
 The runtime experiment needs a throw-away PostgreSQL 16 server:
 
@@ -88,7 +95,9 @@ The main numbers you should get back:
 |---|---|
 | OWASP Benchmark, static analysis | TPR 0.934, FPR 0.112, score 0.822 |
 | OWASP Benchmark, hybrid with adapted CodeBERT (5-fold CV) | TPR 0.926, FPR 0.013, score 0.914 |
+| OWASP Benchmark, CodeQL taint query `java/sql-injection` (all SQLi rules) | TPR 1.000, FPR 0.375, score 0.625 (FPR 0.892, score 0.108) |
 | Real applications (46 sinks), hybrid LR | F1 0.923 |
+| Real applications (46 sinks), CodeQL | F1 0.909 |
 | Automatic fixes, executed attacks after fixing | 0 of 19 succeed |
 | Runtime guard, full configuration | recall 1.000, FPR 0.033 |
 

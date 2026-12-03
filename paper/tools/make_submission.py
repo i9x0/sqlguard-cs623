@@ -57,10 +57,13 @@ PLAN = {
         ("results/autofix.json", "raw/autofix.json"),
         ("results/autofix_examples.md", "autofix_examples.md"),
         ("results/runtime_guard.json", "raw/runtime_guard.json"),
+        ("results/codeql_eval.json", "raw/codeql_eval.json"),
         ("results/baselines", "raw/baselines"),
     ],
     "05_Technical_Documentation": [
         ("docs/TECHNICAL_DOCUMENTATION.md", "TECHNICAL_DOCUMENTATION.md"),
+        ("docs/REPRODUCING.md", "REPRODUCING.md"),
+        ("docs/images", "images"),
         ("README.md", "README_project.md"),
         ("integrations/README.md", "INTEGRATIONS.md"),
         ("integrations/vscode-sqlguard/README.md", "VSCODE_EXTENSION.md"),

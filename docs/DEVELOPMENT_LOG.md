@@ -106,3 +106,15 @@ The required attachments (Source Code, Evaluation Datasets, Result Summaries, Te
 
 - Excluded: `.venv`, third-party repos (`external/`, listed with commit hashes instead), the 485 MB CodeBERT checkpoint (re-trainable), regenerable sample files, caches, and `experiments/config/local_pg.env`.
 - Checks: the real DB password string is not present anywhere in the package (only the `<choose>` placeholder); the unit tests pass and `sqlguard scan` runs from inside `02_Source_Code/`.
+
+## 2026-12-03: Review follow-up, CodeQL baseline, public repository
+
+A review of the submission pointed out that the paper did not link to the code or data, that CodeQL and SonarQube were not run, and that the VS Code extension was not shown.
+
+- **CodeQL baseline.** CodeQL 2.27.6 (`security-extended` suites, Java extracted with `--build-mode=none`) was run on every corpus by `experiments/eval_codeql.py`, with the same scoring protocol as `eval_detection.py`. OWASP Benchmark: taint query `java/sql-injection` TPR 1.0, FPR 0.375, score 0.625; all SQLi rules score 0.108 because `java/concatenated-sql-query` adds 120 false alarms. Real apps: F1 0.909 (misses dvpwa). Synthetic snippets have no imports, so CodeQL resolves almost no sources or sinks (F1 0.054 / 0.0). Benchmark run time 455 s.
+- **Finding worth a paragraph.** SQLGuard's 26 Benchmark false positives and CodeQL's 87 are disjoint: CodeQL's come from collections that return a constant element (60) and `switch` on constants (27), SQLGuard's from helper classes in other files. Checked by script before writing it into the paper (a first draft said "61 of 87", which was wrong).
+- **Fixer gap found while taking screenshots.** `s = request.args["s"].replace("'", "''")` kept its escaping after the fix, because only `x = x.replace(...)` was recognised. The fixer now strips `.replace` from any escaped definition; new unit test (22 tests pass).
+- **VS Code extension.** New `sqlguard.scanOnOpen` setting; real screenshots in `docs/images/` and a figure in the paper.
+- **References.** All 32 DOIs resolve in the DOI registry; two redirected URLs were updated.
+- **Repository.** Published at https://github.com/i9x0/sqlguard-cs623. The five test projects are git submodules at the pinned commits. Not published: fine-tuned models (CodeBERT is ~500 MB), the course brief, and the local database password. Absolute paths in the tool outputs were rewritten as repository-relative before publishing.
+- Paper is now 12 pages (limit 12).

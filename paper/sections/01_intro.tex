@@ -15,7 +15,7 @@ The existing defences each cover part of the problem. Open-source static analyse
   \item \emph{Deterministic automated prevention}. Value positions are rewritten to driver-specific placeholders, \texttt{PreparedStatement}s, \texttt{JdbcTemplate} or JPA bind parameters; identifiers are guarded by an allow-list check. Each fix is validated by re-parsing and re-scanning, and in Python by executing real attacks against SQLite.
   \item A \emph{runtime protection layer}, a DB-API wrapper, that combines a learned query-skeleton allow-list, lexical heuristics and an ML classifier, all evaluated on the literal-masked query.
   \item \emph{Workflow integration}: a VS Code extension, a pre-commit gate and CI templates that emit SARIF.
-  \item An \emph{evaluation} on 7{,}800 synthetic samples, the 504 SQLi cases of the OWASP Benchmark, 46 SQL sinks in four vulnerable open-source applications, and 4{,}807 runtime queries, compared against Semgrep, Bandit and a manual keyword-review baseline (Sec.~\ref{sec:results}).
+  \item An \emph{evaluation} on 7{,}800 synthetic samples, the 504 SQLi cases of the OWASP Benchmark, 46 SQL sinks in four vulnerable open-source applications, and 4{,}807 runtime queries, compared against CodeQL, Semgrep, Bandit and a manual keyword-review baseline (Sec.~\ref{sec:results}).
 \end{enumerate}
 
 The rest of the paper is organized as follows. Section~\ref{sec:related} reviews the related work. Section~\ref{sec:method} describes the framework, and Section~\ref{sec:impl} its implementation and datasets. Section~\ref{sec:results} reports the experiments. Section~\ref{sec:discussion} discusses the findings, threats to validity and guidelines, and Section~\ref{sec:conclusion} concludes.

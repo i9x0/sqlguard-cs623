@@ -1,0 +1,377 @@
+# corpus=dvna language=javascript source_root=external\dvna
+$ ~\tools\codeql\codeql.exe database create ~\tools\codeql_dbs\dvna --language=javascript --source-root=external\dvna --overwrite --threads=0
+[2026-12-03 19:29:13] [build-stdout] Parallel extraction with 16 threads.
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a10_logging\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a10_logging\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a10_logging\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a1_injection\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a1_injection\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a1_injection\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a2_broken_auth\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a2_broken_auth\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a2_broken_auth\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a3_sensitive_data\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a3_sensitive_data\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a3_sensitive_data\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a4_xxe\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a4_xxe\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a4_xxe\scenario.ejs
+[2026-12-03 19:29:13] [build-stderr] WARNING: A restricted method in java.lang.System has been called
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a5_broken_access_control\description.ejs
+[2026-12-03 19:29:13] [build-stderr] WARNING: java.lang.System::load has been called by com.semmle.util.files.SubstResolver in an unnamed module (file:/~/tools/codeql/javascript/tools/extractor-javascript.jar)
+[2026-12-03 19:29:13] [build-stderr] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-03 19:29:13] [build-stderr] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a1_injection\reference.ejs (91 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a4_xxe\reference.ejs (86 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a2_broken_auth\description.ejs (90 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a5_broken_access_control\description.ejs (86 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a3_sensitive_data\scenario.ejs (87 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a1_injection\description.ejs (91 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a4_xxe\description.ejs (87 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a3_sensitive_data\reference.ejs (88 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a4_xxe\scenario.ejs (86 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a6_sec_misconf\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a1_injection\scenario.ejs (90 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a6_sec_misconf\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a3_sensitive_data\description.ejs (88 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a6_sec_misconf\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a7_xss\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a7_xss\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a7_xss\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a10_logging\scenario.ejs (92 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a10_logging\reference.ejs (92 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a2_broken_auth\reference.ejs (90 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a8_ides\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a5_broken_access_control\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a5_broken_access_control\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a9_vuln_component\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a9_vuln_component\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a8_ides\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a9_vuln_component\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a2_broken_auth\scenario.ejs (89 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a10_logging\description.ejs (92 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\a8_ides\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_csrf\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_csrf\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a6_sec_misconf\reference.ejs (17 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a6_sec_misconf\description.ejs (17 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_csrf\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_redirect\description.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a6_sec_misconf\scenario.ejs (18 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a7_xss\reference.ejs (17 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_redirect\reference.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\ax_redirect\scenario.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a7_xss\description.ejs (20 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a5_broken_access_control\scenario.ejs (19 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\adminusers.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\admin.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a9_vuln_component\scenario.ejs (20 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a8_ides\description.ejs (20 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\bulkproducts.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\calc.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a5_broken_access_control\reference.ejs (20 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a8_ides\reference.ejs (20 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\modifyproduct.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\ping.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a9_vuln_component\reference.ejs (21 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\products.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_csrf\description.ejs (21 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a9_vuln_component\description.ejs (22 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a7_xss\scenario.ejs (23 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\useredit.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\common\footer.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\app\usersearch.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_csrf\reference.ejs (22 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\common\head.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\a8_ides\scenario.ejs (24 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\common\navigation.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_redirect\description.ejs (15 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_redirect\reference.ejs (14 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\vulnerabilities\layout.ejs
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\forgotpw.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_redirect\scenario.ejs (16 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\learn.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\ax_csrf\scenario.ejs (19 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\login.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\common\navigation.ejs (26 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\register.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\common\head.ejs (29 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\views\resetpw.ejs
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\calc.ejs (86 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\ping.ejs (86 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\bulkproducts.ejs (89 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\forgotpw.ejs (80 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\common\footer.ejs (89 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\usersearch.ejs (89 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\vulnerabilities\layout.ejs (82 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\learn.ejs (81 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\register.ejs (63 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\admin.ejs (96 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\login.ejs (83 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\modifyproduct.ejs (97 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\adminusers.ejs (99 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\resetpw.ejs (66 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\useredit.ejs (97 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\views\app\products.ejs (103 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\config\db.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\config\server.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\core\passport.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\models\index.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\models\user.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\config\vulns.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\core\authHandler.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\core\appHandler.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\routes\app.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\package.json
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\server.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\models\product.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\routes\main.js
+[2026-12-03 19:29:13] [build-stdout] Extracting external\dvna\docker-compose.yml
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\package.json (18 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\docker-compose.yml (47 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\models\product.js (52 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\config\vulns.js (57 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\config\server.js (63 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\models\user.js (64 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\config\db.js (64 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\server.js (66 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\routes\main.js (68 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\models\index.js (69 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\core\passport.js (77 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\routes\app.js (77 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\core\authHandler.js (79 ms)
+[2026-12-03 19:29:13] [build-stdout] Done extracting external\dvna\core\appHandler.js (97 ms)
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es2016.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es5.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es6.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\intl.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\proxy.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\bdd.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\jquery-3.2.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\should.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\vows.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert_legacy.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\buffer.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\child_process.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es2017.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es3.js
+[2026-12-03 19:29:13] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es6_collections.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert.js (98 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\cluster.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\vows.js (105 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\console.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert_legacy.js (123 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\constants.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es5.js (126 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\crypto.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\intl.js (131 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dgram.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es2017.js (133 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\buffer.js (134 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\proxy.js (135 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\domain.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\events.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dns.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es2016.js (140 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\fs.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es6_collections.js (135 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\globals.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\child_process.js (165 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\http.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\should.js (167 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\https.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\console.js (90 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\module.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\bdd.js (211 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\net.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es6.js (261 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\os.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dns.js (132 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\path.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es3.js (272 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\process.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\https.js (131 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\punycode.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\domain.js (168 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\querystring.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\module.js (109 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\readline.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\cluster.js (209 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dgram.js (177 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\stream.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\repl.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\process.js (84 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\string_decoder.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\punycode.js (70 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\sys.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\os.js (119 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\crypto.js (254 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\timers.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tls.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\net.js (178 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tty.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\http.js (275 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\url.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\readline.js (138 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\util.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\repl.js (140 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\sys.js (81 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\v8.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\vm.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\string_decoder.js (95 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\querystring.js (151 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\jsshell.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\zlib.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\events.js (322 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\rhino.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\timers.js (93 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\spidermonkey.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tty.js (97 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\v8.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\url.js (59 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\chrome.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\v8.js (60 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\fetchapi.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\spidermonkey.js (48 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\fileapi.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\util.js (78 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\flash.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\vm.js (76 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_css.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\path.js (275 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_dom.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\stream.js (238 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tls.js (175 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_ext.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\globals.js (397 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_xml.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\zlib.js (107 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\html5.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_event.js (64 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_css.js (84 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_css.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_dom.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\v8.js (119 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_xml.js (53 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_ext.js (59 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\intl.js
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_vml.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\flash.js (96 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\iphone.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\chrome.js (122 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\mediasource.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\rhino.js (173 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\page_visibility.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\fetchapi.js (122 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\streamsapi.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_vml.js (41 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\url.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\intl.js (79 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_anim_timing.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_event.js (95 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_batterystatus.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\url.js (60 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\fileapi.js (196 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css3d.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_css.js (109 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_device_sensor_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\iphone.js (115 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom1.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_anim_timing.js (51 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom2.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_dom.js (201 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom3.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\jsshell.js (296 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom4.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\page_visibility.js (129 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_elementtraversal.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\constants.js (640 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_encoding.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_batterystatus.js (66 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_dom.js (164 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event3.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_device_sensor_event.js (56 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_gamepad.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\mediasource.js (156 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_geolocation.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\streamsapi.js (146 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_indexeddb.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom4.js (58 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_midi.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_elementtraversal.js (55 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_navigation_timing.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_gamepad.js (39 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_permissions.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css3d.js (118 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_pointer_events.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_geolocation.js (65 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_range.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_midi.js (63 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_requestidlecallback.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event.js (105 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_rtc.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_pointer_events.js (59 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_screen_orientation.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_indexeddb.js (118 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_selectors.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_permissions.js (91 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_serviceworker.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event3.js (137 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_touch_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_navigation_timing.js (99 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_webcrypto.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_requestidlecallback.js (42 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_xml.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_range.js (76 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webgl.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom1.js (188 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_css.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_screen_orientation.js (42 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_dom.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css.js (225 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_event.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_encoding.js (183 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_notifications.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_selectors.js (50 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_usercontent.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom2.js (211 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webstorage.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom3.js (221 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\whatwg_encoding.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_touch_event.js (58 ms)
+[2026-12-03 19:29:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\window.js
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_event.js (39 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_usercontent.js (35 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\jquery-3.2.js (991 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\fs.js (855 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_webcrypto.js (82 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_xml.js (81 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_notifications.js (53 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webstorage.js (56 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_serviceworker.js (113 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\whatwg_encoding.js (62 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\window.js (58 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_dom.js (94 ms)
+[2026-12-03 19:29:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_css.js (124 ms)
+[2026-12-03 19:29:15] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_rtc.js (200 ms)
+[2026-12-03 19:29:15] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\html5.js (537 ms)
+[2026-12-03 19:29:15] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webgl.js (201 ms)
+Finished writing database (relations: 4.86 MiB; string pool: 4.78 MiB).
+TRAP import complete (4.4s).
+Successfully created database at ~\tools\codeql_dbs\dvna.
+$ ~\tools\codeql\codeql.exe database analyze ~\tools\codeql_dbs\dvna codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=results\baselines\codeql_dvna.sarif --threads=0 --sarif-category=dvna
+[43/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Security\CWE-300\InsecureDependencyResolution.qlx.
+[98/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Diagnostics\ExtractedFiles.qlx.
+[99/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Diagnostics\ExtractionErrors.qlx.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractedFiles.ql.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractionErrors.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.ql.
+[1/105 eval 1.9s] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractedFiles.bqrs.
+[2/105 eval 2.1s] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractionErrors.bqrs.
+[3/105 eval 4.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.bqrs.
+Interpreting results.

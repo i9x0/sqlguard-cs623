@@ -1,12 +1,12 @@
 # SQLGuard: evaluation datasets and result summary
 
-This file summarizes every experiment behind the CS623 paper. It was compiled on 2026-11-26 from the result files in `results/` and the dataset files in `data/`. All metric values are **copied from the JSON/CSV files as written by the experiment scripts** (rounded to 4 decimals by those scripts). Nothing was re-run to produce these numbers. A value computed while writing this summary (a sum, a median, a difference) is marked *(derived)*.
+This file summarizes every experiment behind the CS623 paper. It was compiled on 2026-11-26 from the result files in `results/` and the dataset files in `data/`. All metric values are **copied from the JSON/CSV files as written by the experiment scripts** (rounded to 4 decimals by those scripts). Nothing was re-run to produce these numbers. A value computed while writing this summary (a sum, a median, a difference) is marked *(derived)*. The CodeQL baseline was added on 2026-12-03: its full results are in §12, and its rows in the comparison tables (§0, §2.1, §3, §4, §8) are copied from the CodeQL result files.
 
-Source files: `results/detection.json`, `results/tables/detection_{A,B,C}.csv`, `results/ml_synthetic.json`, `results/codebert_synthetic.json`, `results/autofix.json`, `results/autofix_examples.md`, `results/runtime_guard.json`, `data/synthetic/stats.json`, `data/realworld_corpus_summary.md`, `external/SOURCES.md`. Flat copies: `results/tables/autofix.csv` and `results/tables/runtime_guard.csv` (written from the JSON for this summary).
+Source files: `results/detection.json`, `results/codeql_eval.json`, `results/tables/codeql.csv`, `results/baselines/codeql_runs.json`, `results/tables/detection_{A,B,C}.csv`, `results/ml_synthetic.json`, `results/codebert_synthetic.json`, `results/autofix.json`, `results/autofix_examples.md`, `results/runtime_guard.json`, `data/synthetic/stats.json`, `data/realworld_corpus_summary.md`, `external/SOURCES.md`. Flat copies: `results/tables/autofix.csv` and `results/tables/runtime_guard.csv` (written from the JSON for this summary).
 
-**Conventions.** The positive class is *vulnerable* (code) or *attack* (runtime query). A score of 0.5 or more counts as a positive prediction for every tool. FPR = FP / (FP + TN). Recall = TPR = TP / (TP + FN). Benchmark score = TPR − FPR (the OWASP Benchmark/Youden form, computed by `bench_score()` in `experiments/eval_detection.py`). AUC uses the continuous score; for the binary baselines (Semgrep, Bandit, grep) the score is 0/1, so their AUC equals balanced accuracy. Hybrid = gated fusion `w_static * static + (1 - w_static) * ml`, except that sinks whose SQL is constant or parameterized keep the static score (`fuse()` in `src/sqlguard/engine.py`); the default weight is w_static = 0.5.
+**Conventions.** The positive class is *vulnerable* (code) or *attack* (runtime query). A score of 0.5 or more counts as a positive prediction for every tool. FPR = FP / (FP + TN). Recall = TPR = TP / (TP + FN). Benchmark score = TPR − FPR (the OWASP Benchmark/Youden form, computed by `bench_score()` in `experiments/eval_detection.py`). AUC uses the continuous score; for the binary baselines (Semgrep, Bandit, CodeQL, grep) the score is 0/1, so their AUC equals balanced accuracy. Hybrid = gated fusion `w_static * static + (1 - w_static) * ml`, except that sinks whose SQL is constant or parameterized keep the static score (`fuse()` in `src/sqlguard/engine.py`); the default weight is w_static = 0.5.
 
-Tools: `static` = SQLGuard's AST/data-flow front-end alone. `ml_lr` = TF-IDF + logistic regression on the sink slice. `ml_codebert` = fine-tuned CodeBERT on the sink slice. `hybrid_*` = fusion of static + that model. `semgrep` = Semgrep registry rules (`p/sql-injection`, `p/owasp-top-ten`, `p/<language>`). `bandit` = Bandit B608 (Python only). `grep_review` = a 'manual keyword review' baseline: a line that contains a SQL keyword string or a DB sink plus a dynamic string operator (`+`, f-string, `%`, `.format`, `${}`, `String.format`).
+Tools: `static` = SQLGuard's AST/data-flow front-end alone. `ml_lr` = TF-IDF + logistic regression on the sink slice. `ml_codebert` = fine-tuned CodeBERT on the sink slice. `hybrid_*` = fusion of static + that model. `semgrep` = Semgrep registry rules (`p/sql-injection`, `p/owasp-top-ten`, `p/<language>`). `bandit` = Bandit B608 (Python only). `codeql` = CodeQL 2.27.6, SQL-injection alerts from the `security-extended` query suite of each language (§12). `codeql_taint_only` = OWASP Benchmark only, counting just the taint query `java/sql-injection`. `grep_review` = a 'manual keyword review' baseline: a line that contains a SQL keyword string or a DB sink plus a dynamic string operator (`+`, f-string, `%`, `.format`, `${}`, `String.format`).
 
 ## 0. Key numbers at a glance
 
@@ -18,7 +18,10 @@ Tools: `static` = SQLGuard's AST/data-flow front-end alone. `ml_lr` = TF-IDF + l
 | RQ2 OWASP Benchmark (504) | static | TPR 0.9338, FPR 0.1121, score 0.8217 |
 | RQ2 OWASP Benchmark (504) | hybrid_codebert_adapted (5-fold CV) | TPR 0.9265, FPR 0.0129, score 0.9136 |
 | RQ2 OWASP Benchmark (504) | semgrep | TPR 0.8603, FPR 0.6164, score 0.2439 |
+| RQ2 OWASP Benchmark (504) | codeql_taint_only (`java/sql-injection`) | TPR 1.0, FPR 0.375, score 0.625 |
+| RQ2 OWASP Benchmark (504) | codeql (all SQLi rules) | TPR 1.0, FPR 0.8922, score 0.1078 |
 | RQ3 real apps (46 sinks, 6 vulnerable) | hybrid_lr | TP 6, FP 1, FN 0, F1 0.9231 |
+| RQ3 real apps (46 sinks, 6 vulnerable) | codeql | TP 5, FP 0, FN 1, F1 0.9091 |
 | RQ4 auto-fix, exploit validation (12 cases) | fixed code | 19 of 33 attacks succeeded before, 0 after; benign results 39/39 equal *(sums derived)* |
 | RQ4 auto-fix, OWASP true cases (272) | static rescan | 243 fixes, 11 flagged sinks left, all 272 files parse |
 | RQ5 runtime guard (2,364 test queries) | full_guard | recall 1.0, FPR 0.0329, F1 0.9829 |
@@ -131,6 +134,7 @@ Sample level: a sample is predicted vulnerable if the maximum score over its SQL
 | semgrep | 990 | 203 | 35 | 301 | 451 | 0.8529 | 0.4028 | 0.072 | 0.5472 | 0.6654 |
 | grep_review | 990 | 468 | 277 | 36 | 209 | 0.6282 | 0.9286 | 0.57 | 0.7494 | 0.6793 |
 | bandit | 450 | 198 | 72 | 36 | 144 | 0.7333 | 0.8462 | 0.3333 | 0.7857 | 0.7564 |
+| codeql | 990 | 14 | 0 | 490 | 486 | 1.0 | 0.0278 | 0.0 | 0.0541 | 0.5139 |
 
 **unseen split**
 
@@ -144,6 +148,9 @@ Sample level: a sample is predicted vulnerable if the maximum score over its SQL
 | semgrep | 1200 | 120 | 42 | 600 | 438 | 0.7407 | 0.1667 | 0.0875 | 0.2721 | 0.5396 |
 | grep_review | 1200 | 600 | 240 | 120 | 240 | 0.7143 | 0.8333 | 0.5 | 0.7692 | 0.6667 |
 | bandit | 480 | 240 | 240 | 0 | 0 | 0.5 | 1.0 | 1.0 | 0.6667 | 0.5 |
+| codeql | 1200 | 0 | 7 | 720 | 473 | 0.0 | 0.0 | 0.0146 | 0.0 | 0.4927 |
+
+The `codeql` rows come from `codeql_eval.json` → `A`, not from `detection.json`. The synthetic samples are bare snippets without import statements, so CodeQL cannot resolve their sources and sinks, and these rows say little about CodeQL itself. Per-language rows and a supplementary run on Java snippets wrapped with imports are in §12.4.
 
 ### 2.2 Evaluation script, per language
 
@@ -255,6 +262,8 @@ File level: one test case = one file = one label. The `_adapted (5-fold CV)` row
 | hybrid_codebert | 504 | 98 | 16 | 174 | 216 | 0.8596 | 0.3603 | 0.069 | 0.5078 | 0.897 | 0.2913 |
 | semgrep | 504 | 234 | 143 | 38 | 89 | 0.6207 | 0.8603 | 0.6164 | 0.7211 | 0.622 | 0.2439 |
 | grep_review | 504 | 241 | 206 | 31 | 26 | 0.5391 | 0.886 | 0.8879 | 0.6704 | 0.499 | -0.0019 |
+| codeql (all SQLi rules) | 504 | 272 | 207 | 0 | 25 | 0.5678 | 1.0 | 0.8922 | 0.7244 | 0.5539 | 0.1078 |
+| codeql_taint_only (`java/sql-injection`) | 504 | 272 | 87 | 0 | 145 | 0.7577 | 1.0 | 0.375 | 0.8621 | 0.8125 | 0.625 |
 | ml_lr_adapted (5-fold CV) | 504 | 224 | 108 | 48 | 124 | 0.6747 | 0.8235 | 0.4655 | 0.7417 | 0.7645 | 0.358 |
 | hybrid_lr_adapted (5-fold CV) | 504 | 254 | 20 | 18 | 212 | 0.927 | 0.9338 | 0.0862 | 0.9304 | 0.96 | 0.8476 |
 | ml_codebert_adapted (5-fold CV) | 504 | 253 | 114 | 19 | 118 | 0.6894 | 0.9301 | 0.4914 | 0.7919 | 0.7859 | 0.4387 |
@@ -280,7 +289,7 @@ Static errors by sink type (`B_static_by_sink`; correct = TP + TN, wrong = FP + 
 
 *(derived)* Wrong total = 44 = static FP 26 + FN 18.
 
-*How produced:* `experiments/eval_detection.py` (part B, `bench_score()`, domain-adaptation CV; the CodeBERT CV runs unless `SQLGUARD_CV_CODEBERT=0`). Semgrep raw output: `results/baselines/semgrep_benchmark.json`.
+*How produced:* `experiments/eval_detection.py` (part B, `bench_score()`, domain-adaptation CV; the CodeBERT CV runs unless `SQLGUARD_CV_CODEBERT=0`). Semgrep raw output: `results/baselines/semgrep_benchmark.json`. The two CodeQL rows: `experiments/eval_codeql.py` (part B), `codeql_eval.json` → `B`, raw output `results/baselines/codeql_benchmark.sarif`. Every one of the 207 CodeQL false positives in the first row comes from either the taint query (87 files) or the pattern query `java/concatenated-sql-query` (120 files), and the pattern query flags no vulnerable file (§12.2).
 
 ## 4. RQ3: Real applications (46 sinks; `detection.json` → `C`, `C_rows`, `results/tables/detection_C.csv`)
 
@@ -296,6 +305,9 @@ Sink level. A SQLGuard site matches a ground-truth sink when it is within ±2 li
 | semgrep | 46 | 2 | 0 | 4 | 40 | 1.0 | 0.3333 | 0.0 | 0.5 | 0.6667 |
 | grep_review | 46 | 5 | 10 | 1 | 30 | 0.3333 | 0.8333 | 0.25 | 0.4762 | 0.7917 |
 | bandit | 45 | 5 | 4 | 0 | 36 | 0.5556 | 1.0 | 0.1 | 0.7143 | 0.95 |
+| codeql | 46 | 5 | 0 | 1 | 40 | 1.0 | 0.8333 | 0.0 | 0.9091 | 0.9167 |
+
+The `codeql` row comes from `codeql_eval.json` → `C` and uses the same baseline window [line − 10, line + 2]. Per-repository rows are in §12.3.
 
 Per-sink scores (`C_rows`). Scores ≥ 0.5, i.e. flagged, are in bold. Label 1 = vulnerable.
 
@@ -352,8 +364,9 @@ Readings (all from the rows above):
 - Static flags all 6 vulnerable sinks and 2 safe ones. `vulpy good/libuser.py:61` (0.82) and `vulpy bad/db.py:19` (0.5) format SQL from function parameters that only ever receive hard-coded seed data. The corpus summary lists both as *latent* cases.
 - hybrid_lr brings `bad/db.py:19` down to 0.354 and keeps all 6 vulnerabilities (FP 1). hybrid_codebert brings both static FPs below 0.5 but misses `vulpy bad/libuser.py:25`, the %-formatted INSERT (0.41, CodeBERT 0.0).
 - ML alone produces FPs on dvpwa's parameterized `%(name)s` queries (e.g. `course.py:37`, `student.py:36`: CodeBERT 1.0). The gate keeps those at the static 0.02 because the construction is parameterized.
+- CodeQL (`codeql_eval.json` → `C_rows`) flags 5 of the 6 vulnerable sinks and no safe one. It misses `dvpwa sqli/dao/student.py:45`, a %-formatted `INSERT` inside an async data-access method that runs through the `aiopg` driver. That same sink is flagged by every SQLGuard variant in the table above.
 
-*How produced:* `experiments/eval_detection.py` (part C). Raw baseline output: `results/baselines/semgrep_apps.json`, `results/baselines/bandit_apps.json`.
+*How produced:* `experiments/eval_detection.py` (part C). Raw baseline output: `results/baselines/semgrep_apps.json`, `results/baselines/bandit_apps.json`. CodeQL: `experiments/eval_codeql.py` (part C), raw output `results/baselines/codeql_{vulpy,dvpwa,pygoat,dvna}.sarif`.
 
 ## 5. Hybrid weight sweep on OWASP Benchmark (`detection.json` → `B_weight_sweep`)
 
@@ -508,11 +521,13 @@ Attack `SELECT id, username, email FROM users WHERE username = 'x' OR '1'='1'` t
 
 ## 8. Timing and throughput
 
-| Run | Workload | static s | LR s | CodeBERT s | Semgrep s | Bandit s |
-|---|---|---|---|---|---|---|
-| A synthetic | 2190 samples, 2208 sinks | 3.78 | 0.76 | 6.37 | 59.33 | 1.78 |
-| B OWASP Benchmark | 504 files, 45,280 LOC | 3.29 | 0.27 | 3.11 | 57.58 (all 2,740 test cases) | – |
-| C real apps | 4 repos | – | – | – | 28.9 | 1.27 |
+| Run | Workload | static s | LR s | CodeBERT s | Semgrep s | Bandit s | CodeQL s |
+|---|---|---|---|---|---|---|---|
+| A synthetic | 2190 samples, 2208 sinks | 3.78 | 0.76 | 6.37 | 59.33 | 1.78 | 165.54 (3 databases) |
+| B OWASP Benchmark | 504 files, 45,280 LOC | 3.29 | 0.27 | 3.11 | 57.58 (all 2,740 test cases) | – | 454.57 (whole source tree) |
+| C real apps | 4 repos | – | – | – | 28.9 | 1.27 | 123.57 (4 databases) |
+
+CodeQL times are `codeql_eval.json` → `timing`: database creation plus analysis, summed over the corpora of each row. They do not include the wrapped-Java supplementary run (83.81 s) or the extra diagnostic queries used to count extracted files. On the Benchmark, 409.57 s of the 454.57 s is database creation without a build (`--build-mode=none`), which includes inferring the external libraries from the package names and fetching them; the analysis itself took 45.0 s. Per-corpus times are in §12.5.
 
 *(derived)* Static throughput on the Benchmark: 45,280 LOC / 3.29 s ≈ 13,763 LOC/s. On A: 2190 samples / 3.78 s ≈ 579 samples/s. Semgrep and Bandit times are wall-clock times of the whole CLI subprocess (`run_timed()`), so start-up and registry-rule loading are included. For B, Semgrep scanned all 2,740 Benchmark test cases, not just the 504 SQLi files. The numbers are therefore not a like-for-like comparison with SQLGuard's in-process timings.
 
@@ -530,10 +545,11 @@ Per-sample ML inference on units (§2.3, test split): tfidf_lr 0.2342 ms, tfidf_
 6. **Auto-fix validation is mostly static.** Only the 12 Python cases were executed against a database. The rest is 'parses and SQLGuard's own re-scan is clean', which cannot detect a semantically wrong fix (see the `prepareCall` note in §6.4). Files that were never flagged count as 'clean'.
 7. **Single run, single seed.** All numbers come from one run (seeds 623 / 2026); no confidence intervals. The 5-fold CV rows are pooled out-of-fold predictions, not a mean ± sd.
 8. **Label policy.** `py_escaped` (manual quote doubling) is labelled vulnerable by policy. On SQLite the exploit test found it not exploitable with the 3 payloads used (§6.1, `escaped`: 0 successful before).
+9. **CodeQL setup.** CodeQL ran without building the code: Java with `--build-mode=none`, Python and JavaScript need no build. With a real build its Java type information could be more complete. Its synthetic scores (§2.1, §12.4) mostly measure the missing imports, not the analysis. Only the `security-extended` suites were used, with no custom models. SonarQube was not run (it needs a server installation), so no SonarQube numbers are reported anywhere.
 
 ## 10. Consistency checks done for this summary
 
-Checked by script (all passed unless listed below): TP+FP+FN+TN = n for every row. Precision, recall, F1, FPR and Benchmark score recompute to the stored 4-decimal values. All B rows have 272 positives / 232 negatives. `detection_{A,B,C}.csv` equal the JSON. `C_rows` reproduce the C TP/FP counts at 0.5. `B_static_by_sink` sums to 504 with 44 wrong = FP 26 + FN 18. Sweep w = 0.5 equals the hybrid rows. Runtime per-family rates reproduce FP/FN. Latency medians equal the medians of the run lists. Auto-fix `kind_*` counts sum to `fixes_applied`.
+Checked by script (all passed unless listed below): TP+FP+FN+TN = n for every row. Precision, recall, F1, FPR and Benchmark score recompute to the stored 4-decimal values. All B rows have 272 positives / 232 negatives. `detection_{A,B,C}.csv` equal the JSON. `C_rows` reproduce the C TP/FP counts at 0.5. `B_static_by_sink` sums to 504 with 44 wrong = FP 26 + FN 18. Sweep w = 0.5 equals the hybrid rows. Runtime per-family rates reproduce FP/FN. Latency medians equal the medians of the run lists. Auto-fix `kind_*` counts sum to `fixes_applied`. CodeQL (checked 2026-12-03): TP+FP+FN+TN = n and precision, recall, FPR, F1 and Benchmark score recompute for all 19 rows of `codeql_eval.json` → `A`/`B`/`C`; `results/tables/codeql.csv` equals the JSON; the timing and extraction fields of `results/baselines/codeql_runs.json` equal the `runs` block of `codeql_eval.json`; both Benchmark rows have 272 positives and 232 negatives; the 207 false positives split into 87 (`java/sql-injection`) + 120 (`java/concatenated-sql-query`) files.
 
 Differences found (none is an arithmetic error in a result file):
 - **ML on JavaScript unseen**: unit-level FP 80 (LR) / 78 (CodeBERT) vs. 0 in the detection evaluation script. Explained in §2.3.
@@ -561,4 +577,121 @@ Findings reported by the scan:
 | 40 | SQLI-PY-CONCAT | 0.89 / 0.95 / 0.83 | none offered |
 
 Full regeneration of every number needs the commands in `README.md` ("Reproducing the paper") and `data/README.md`. It also needs the `external/` clones, a CUDA GPU for CodeBERT (102.9 s on an RTX 3060) and a local PostgreSQL 16 container for the RQ5 latency and end-to-end rows. That full run was not repeated for this summary.
+
+## 12. CodeQL baseline (added 2026-12-03)
+
+Source files: `results/codeql_eval.json`, `results/tables/codeql.csv` (flat copy of the `A`, `B` and `C` blocks), `results/baselines/codeql_runs.json` (timing and extraction counts), and per corpus `results/baselines/codeql_<corpus>.sarif` (raw alerts) and `.log` (commands and extractor messages). All written by `experiments/eval_codeql.py`.
+
+### 12.1 Setup and protocol
+
+- **Version.** CodeQL CLI 2.27.6 (`codeql_version`), using the query packs shipped with it: `codeql/java-queries` 1.12.2, `codeql/python-queries` 1.9.2, `codeql/javascript-queries` 2.5.2 (pack versions as printed in the run logs).
+- **Query suites.** `codeql/<lang>-queries:codeql-suites/<lang>-security-extended.qls` for Java, Python and JavaScript. No custom queries or models.
+- **Commands.** One database per corpus, written outside the project (`CODEQL_DB_DIR`, default `~/tools/codeql_dbs`). For the Benchmark, as recorded in `codeql_benchmark.log`:
+
+  ```
+  codeql database create <db> --language=java --source-root=external/BenchmarkJava/src/main/java --overwrite --threads=0 --build-mode=none
+  codeql database analyze <db> codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=results/baselines/codeql_benchmark.sarif --threads=0 --sarif-category=benchmark
+  ```
+
+  Python and JavaScript corpora use the same two commands with their own language and suite and no `--build-mode` flag. No target code is built or executed.
+- **Which alerts count.** Only SQL-injection alerts (`is_sqli()`): the last part of the rule id contains `sql` (which covers every `*/sql-injection` id), or the rule is tagged CWE-089. The rules that fired were `java/sql-injection` (taint query), `java/concatenated-sql-query` (pattern query), `py/sql-injection` and `js/sql-injection`.
+- **Matching.** The same as for the other baselines in `experiments/eval_detection.py`. A (synthetic): a sample is positive if its file has any SQL-injection alert. B (Benchmark): file level, over the 504 files of `data/owasp_benchmark_sqli_ground_truth.csv`. C (real apps): an alert matches a labelled sink if it lies within [line − 10, line + 2].
+- **Corpora.** `benchmark` = the whole `external/BenchmarkJava/src/main/java` tree, helper classes and the other test categories included, with only the 504 SQLi files scored; `vulpy`, `dvpwa`, `pygoat`, `dvna` = the repositories under `external/`; `synthetic_python`, `synthetic_java`, `synthetic_javascript` = `data/synthetic/files` once per language; `synthetic_java_wrapped` = the supplementary variant in §12.4.
+
+### 12.2 OWASP Benchmark v1.2 SQLi (504 cases; `codeql_eval.json` → `B`)
+
+| Variant | n | TP | FP | FN | TN | Precision | TPR | FPR | F1 | AUC | Benchmark score |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| codeql: all SQLi rules | 504 | 272 | 207 | 0 | 25 | 0.5678 | 1.0 | 0.8922 | 0.7244 | 0.5539 | 0.1078 |
+| codeql_taint_only: `java/sql-injection` | 504 | 272 | 87 | 0 | 145 | 0.7577 | 1.0 | 0.375 | 0.8621 | 0.8125 | 0.625 |
+
+Benchmark files flagged, by rule (`B_files_flagged_by_rule`):
+
+| Rule | vulnerable files (TP) | safe files (FP) |
+|---|---|---|
+| `java/sql-injection` | 272 | 87 |
+| `java/concatenated-sql-query` | 0 | 120 |
+
+Alert counts over the whole source tree (`alerts_by_rule`, alerts rather than files, files outside the 504 included): 359 `java/sql-injection`, 120 `java/concatenated-sql-query`, out of 4,655 alerts from all rules of the suite.
+
+Readings:
+- The taint query finds all 272 vulnerabilities and flags 87 of the 232 safe traps. Its score of 0.625 is the best of the conventional baselines, but below SQLGuard static (0.8217) and the hybrids that reach 0.8144 to 0.9136 (§3).
+- The pattern query `java/concatenated-sql-query` flags 120 more safe files and no vulnerable file. Counting it turns the score into 0.1078, close to the keyword review (−0.0019).
+
+### 12.3 Real applications (46 sinks; `codeql_eval.json` → `C`, `C_rows`)
+
+| Repo | n | TP | FP | FN | TN | Precision | Recall | F1 | SQLi alerts | all alerts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| vulpy | 30 | 3 | 0 | 0 | 27 | 1.0 | 1.0 | 1.0 | 3 (`py/sql-injection`) | 17 |
+| dvpwa | 12 | 0 | 0 | 1 | 11 | 0.0 | 0.0 | 0.0 | 0 | 1 |
+| pygoat | 3 | 1 | 0 | 0 | 2 | 1.0 | 1.0 | 1.0 | 1 (`py/sql-injection`) | 62 |
+| dvna | 1 | 1 | 0 | 0 | 0 | 1.0 | 1.0 | 1.0 | 1 (`js/sql-injection`) | 33 |
+| **all** | 46 | 5 | 0 | 1 | 40 | 1.0 | 0.8333 | 0.9091 | 5 *(derived sum)* | 113 *(derived sum)* |
+
+AUC for all 46 sinks: 0.9167 (for dvna it is undefined, since its only sink is vulnerable). A precision of 0.0 for dvpwa is the script's value when nothing is flagged. `C_unmatched_alerts` is empty, so every SQL-injection alert lies on a labelled sink.
+
+Matched vulnerable sinks: vulpy `bad/libuser.py:12`, `:25`, `:53`; pygoat `dockerized_labs/sql_injection_lab/app.py:57`; DVNA `core/appHandler.js:11`. Missed: dvpwa `sqli/dao/student.py:45`, a %-formatted `INSERT` in an async data-access method run through the `aiopg` driver. CodeQL's result equals the CodeBERT hybrid's F1 (0.9091) and is just below the LR hybrid (0.9231), which finds all six with one false positive.
+
+### 12.4 Synthetic code (`codeql_eval.json` → `A`)
+
+Main result (bare snippets, as for every other tool):
+
+| Split | Language | n | TP | FP | FN | TN | Precision | Recall | FPR | F1 | AUC |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| test | all | 990 | 14 | 0 | 490 | 486 | 1.0 | 0.0278 | 0.0 | 0.0541 | 0.5139 |
+| test | python | 450 | 14 | 0 | 220 | 216 | 1.0 | 0.0598 | 0.0 | 0.1129 | 0.5299 |
+| test | java | 288 | 0 | 0 | 144 | 144 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 |
+| test | javascript | 252 | 0 | 0 | 126 | 126 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 |
+| unseen | all | 1200 | 0 | 7 | 720 | 473 | 0.0 | 0.0 | 0.0146 | 0.0 | 0.4927 |
+| unseen | python | 480 | 0 | 7 | 240 | 233 | 0.0 | 0.0 | 0.0292 | 0.0 | 0.4854 |
+| unseen | java | 360 | 0 | 0 | 240 | 120 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 |
+| unseen | javascript | 360 | 0 | 0 | 240 | 120 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 |
+
+The synthetic samples are functions without import statements. CodeQL's library models identify sources and sinks by resolved types and imports, so on these snippets it can resolve almost nothing. Java and JavaScript produced no SQL-injection alert at all, and Python produced 21 (14 true positives on test, 7 false positives on unseen).
+
+**Supplementary, not the main result:** `codeql_java_wrapped`. Each Java snippet is wrapped in a class that imports `java.sql.*`, `java.util.*` and `javax.servlet.http.*` (`wrap_java_snippets()`). Python and JavaScript are unchanged, so the `all` rows mix the wrapped Java hits with the plain Python and JavaScript hits.
+
+| Split | Language | n | TP | FP | FN | TN | Precision | Recall | FPR | F1 | AUC |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| test | java (wrapped) | 288 | 104 | 7 | 40 | 137 | 0.9369 | 0.7222 | 0.0486 | 0.8157 | 0.8368 |
+| test | all (Java wrapped) | 990 | 118 | 7 | 386 | 479 | 0.944 | 0.2341 | 0.0144 | 0.3752 | 0.6099 |
+| unseen | java (wrapped) | 360 | 120 | 0 | 120 | 120 | 1.0 | 0.5 | 0.0 | 0.6667 | 0.75 |
+| unseen | all (Java wrapped) | 1200 | 120 | 7 | 600 | 473 | 0.9449 | 0.1667 | 0.0146 | 0.2834 | 0.576 |
+
+With imports, CodeQL reaches Java F1 0.8157 on test and 0.6667 on unseen. The wrapped run raised 231 SQL-injection alerts (131 `java/sql-injection`, 100 `java/concatenated-sql-query`), against none for the bare Java snippets. These rows only show that the bare-snippet result comes from the missing imports. They are not used in any comparison.
+
+### 12.5 Timing (`codeql_runs.json`; seconds of wall-clock time)
+
+| Corpus | Language | create database | analyze | total |
+|---|---|---|---|---|
+| benchmark | java | 409.57 | 45.0 | 454.57 |
+| vulpy | python | 11.24 | 18.77 | 30.01 |
+| dvpwa | python | 9.15 | 15.19 | 24.34 |
+| pygoat | python | 13.93 | 15.31 | 29.24 |
+| dvna | javascript | 10.98 | 29.0 | 39.98 |
+| synthetic_python | python | 24.67 | 15.17 | 39.85 |
+| synthetic_java | java | 54.19 | 25.52 | 79.71 |
+| synthetic_javascript | javascript | 21.61 | 24.37 | 45.98 |
+| synthetic_java_wrapped (supplementary) | java | 58.43 | 25.38 | 83.81 |
+
+Totals in `codeql_eval.json` → `timing`: A 165.54 s (the three plain synthetic corpora), B 454.57 s, C 123.57 s. For comparison, SQLGuard's static analysis of the 504 Benchmark files took 3.29 s (§8). The two are not measured the same way: CodeQL processed the whole source tree in a separate process, while SQLGuard's figure is in-process time for the 504 files. Most of CodeQL's Benchmark time is database creation. Without a build system, CodeQL infers the external libraries from the package names and fetches them; in `codeql_benchmark.log` the extractor's file scan starts at 19:19:50 and its last scan message is at 19:25:27 *(derived: about 5.6 minutes)*.
+
+### 12.6 Extraction notes (`codeql_runs.json`)
+
+| Corpus | Extracted files | Extraction diagnostics | All alerts | SQLi alerts by rule |
+|---|---|---|---|---|
+| benchmark | 2,766 | 2 | 4,655 | `java/sql-injection` 359, `java/concatenated-sql-query` 120 |
+| vulpy | 57 | 0 | 17 | `py/sql-injection` 3 |
+| dvpwa | 23 | 0 | 1 | none |
+| pygoat | 147 | 0 | 62 | `py/sql-injection` 1 |
+| dvna | 68 | 0 | 33 | `js/sql-injection` 1 |
+| synthetic_python | 930 | 0 | 21 | `py/sql-injection` 21 |
+| synthetic_java | 648 | 649 | 0 | none |
+| synthetic_javascript | 612 | 0 | 0 | none |
+| synthetic_java_wrapped | 648 | 649 | 231 | `java/sql-injection` 131, `java/concatenated-sql-query` 100 |
+
+- Extracted-file counts come from CodeQL's own diagnostic queries (`SuccessfullyExtractedFiles.ql` for Java, `ExtractedFiles.ql` for Python and JavaScript). The synthetic counts match the corpus: 450 + 480 = 930 Python, 288 + 360 = 648 Java, 252 + 360 = 612 JavaScript files *(derived)*.
+- Benchmark: both diagnostics concern one helper file, `helpers/HibernateUtil.java` (1 javac error, plus "unknown errors"). None of the 504 test-case files is affected.
+- Synthetic Java: 649 diagnostics for 648 files, plain and wrapped alike. The recorded samples are per-file "Unknown errors" and one frontend message about 100 errors during annotation processing. The files are still extracted, and with the wrapping imports the queries can resolve enough types to report 231 alerts.
+- All databases were created and analysed with exit code 0 (`create_rc`, `analyze_rc`).
 

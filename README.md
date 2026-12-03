@@ -20,8 +20,8 @@ SQLGuard finds SQL injection (CWE-89) in **Python, Java and JavaScript** code, e
 
 | Experiment | SQLGuard | Comparison |
 |---|---|---|
-| OWASP Benchmark v1.2, 504 SQLi cases (score = TPR − FPR) | 0.822 static, 0.914 hybrid with domain-adapted CodeBERT | Semgrep OSS 0.244 |
-| 4 vulnerable apps, 46 SQL sinks (F1) | 0.923 (all 6 vulnerabilities, 1 false positive) | Bandit 0.714, Semgrep 0.500 |
+| OWASP Benchmark v1.2, 504 SQLi cases (score = TPR − FPR) | 0.822 static, 0.914 hybrid with domain-adapted CodeBERT | CodeQL taint query 0.625, Semgrep OSS 0.244 |
+| 4 vulnerable apps, 46 SQL sinks (F1) | 0.923 (all 6 vulnerabilities, 1 false positive) | CodeQL 0.909, Bandit 0.714, Semgrep 0.500 |
 | Automatic fixes, executed attacks | 19 succeeded before the fix, 0 after | |
 | Runtime guard, 2,364 test statements | recall 1.000, FPR 0.033, about 5 µs per known query | |
 

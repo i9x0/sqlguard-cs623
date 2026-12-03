@@ -57,8 +57,9 @@ CORPORA = {
     "synthetic_java": ("java", SYN),
     "synthetic_javascript": ("javascript", SYN),
 }
-# Supplementary: the Java synthetic samples are bare methods; this variant wraps each
-# one in a class so that the Java front end can parse it.  Reported separately.
+# Supplementary: the Java synthetic samples are bare methods without import statements, so
+# JDBC / servlet types cannot be resolved.  This variant wraps each one in a class that imports
+# java.sql, java.util and javax.servlet.http.  Reported separately from the main result.
 WRAPPED_JAVA = "synthetic_java_wrapped"
 
 # diagnostic queries used to count extracted files / extraction errors

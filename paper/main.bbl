@@ -26,7 +26,7 @@
 {rain.forest.puppy}, ``{NT} web technology vulnerabilities,'' Phrack Magazine,
   vol. 8, no. 54, article 08, Dec. 1998, accessed: Nov. 25, 2026. [Online].
   Available:
-  \url{https://phrack.org/issues/54/nt-web-technology-vulnerabilities.html}
+  \url{https://phrack.org/issues/54/nt-web-technology-vulnerabilities}
 \BIBentrySTDinterwordspacing
 
 \bibitem{owaspsqlicheatsheet}
@@ -286,7 +286,7 @@ T.~Boland and P.~E. Black, ``Juliet 1.1 {C/C++} and {Java} test suite,''
 \bibitem{owaspbenchmark}
 \BIBentryALTinterwordspacing
 {OWASP Foundation}, ``{OWASP} benchmark project,'' accessed: Nov. 25, 2026.
-  [Online]. Available: \url{https://owasp.org/www-project-benchmark/}
+  [Online]. Available: \url{https://owasp.org/www-project-benchmark}
 \BIBentrySTDinterwordspacing
 
 \bibitem{bhandari2021cvefixes}

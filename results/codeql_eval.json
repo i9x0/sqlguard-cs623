@@ -1,0 +1,915 @@
+{
+ "codeql_version": "2.27.6",
+ "window": [
+  10,
+  2
+ ],
+ "suites": {
+  "python": "codeql/python-queries:codeql-suites/python-security-extended.qls",
+  "java": "codeql/java-queries:codeql-suites/java-security-extended.qls",
+  "javascript": "codeql/javascript-queries:codeql-suites/javascript-security-extended.qls"
+ },
+ "runs": {
+  "benchmark": {
+   "language": "java",
+   "create_s": 409.57,
+   "analyze_s": 45.0,
+   "total_s": 454.57,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 2766,
+   "extraction_diagnostics": 2,
+   "extracted_sample": [
+    "DatabaseHelper",
+    "LDAPPerson",
+    "ExpressionEvaluator"
+   ],
+   "diagnostic_sample": [
+    "Frontend errors in file: external/BenchmarkJava/src/main/java/org/owasp/benchmark/helpers/HibernateUtil.java (1 javac errors)",
+    "Unknown errors in file: external/BenchmarkJava/src/main/java/org/owasp/benchmark/helpers/HibernateUtil.java (5)"
+   ],
+   "all_alerts": 4655
+  },
+  "vulpy": {
+   "language": "python",
+   "create_s": 11.24,
+   "analyze_s": 18.77,
+   "total_s": 30.01,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 57,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "external/vulpy/good/mod_api.py",
+    "external/vulpy/good/mod_csp.py",
+    "external/vulpy/bad/api_post.py"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 17
+  },
+  "dvpwa": {
+   "language": "python",
+   "create_s": 9.15,
+   "analyze_s": 15.19,
+   "total_s": 24.34,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 23,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "external/dvpwa/sqli/schema/__init__.py",
+    "external/dvpwa/run.py",
+    "external/dvpwa/sqli/routes.py"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 1
+  },
+  "pygoat": {
+   "language": "python",
+   "create_s": 13.93,
+   "analyze_s": 15.31,
+   "total_s": 29.24,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 147,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "external/pygoat/challenge/apps.py",
+    "external/pygoat/challenge/admin.py",
+    "external/pygoat/challenge/labs/bopla_lab/app.py"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 62
+  },
+  "dvna": {
+   "language": "javascript",
+   "create_s": 10.98,
+   "analyze_s": 29.0,
+   "total_s": 39.98,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 68,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "external/dvna/config/server.js",
+    "external/dvna/routes/main.js",
+    "external/dvna/config/vulns.js"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 33
+  },
+  "synthetic_python": {
+   "language": "python",
+   "create_s": 24.67,
+   "analyze_s": 15.17,
+   "total_s": 39.85,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 930,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "data/synthetic/files/test/python/syn-06363.py",
+    "data/synthetic/files/test/python/syn-06464.py",
+    "data/synthetic/files/test/python/syn-06475.py"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 21
+  },
+  "synthetic_java": {
+   "language": "java",
+   "create_s": 54.19,
+   "analyze_s": 25.52,
+   "total_s": 79.71,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 648,
+   "extraction_diagnostics": 649,
+   "extracted_sample": [
+    "syn-06551",
+    "syn-06473",
+    "syn-06465"
+   ],
+   "diagnostic_sample": [
+    "Frontend errors in file:  (100 errors during annotation processing)",
+    "Unknown errors in file: data/synthetic/files/unseen/java/syn-07489.java (5)",
+    "Unknown errors in file: data/synthetic/files/unseen/java/syn-07497.java (5)"
+   ],
+   "all_alerts": 0
+  },
+  "synthetic_javascript": {
+   "language": "javascript",
+   "create_s": 21.61,
+   "analyze_s": 24.37,
+   "total_s": 45.98,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 612,
+   "extraction_diagnostics": 0,
+   "extracted_sample": [
+    "data/synthetic/files/test/javascript/syn-06556.js",
+    "data/synthetic/files/test/javascript/syn-06545.js",
+    "data/synthetic/files/test/javascript/syn-06417.js"
+   ],
+   "diagnostic_sample": [],
+   "all_alerts": 0
+  },
+  "synthetic_java_wrapped": {
+   "language": "java",
+   "create_s": 58.43,
+   "analyze_s": 25.38,
+   "total_s": 83.81,
+   "create_rc": 0,
+   "analyze_rc": 0,
+   "extracted_files": 648,
+   "extraction_diagnostics": 649,
+   "extracted_sample": [
+    "S_syn_06550",
+    "S_syn_06490",
+    "S_syn_06563"
+   ],
+   "diagnostic_sample": [
+    "Frontend errors in file:  (100 errors during annotation processing)",
+    "Unknown errors in file: ~/tools/codeql_dbs/_src_synthetic_java_wrapped/unseen/java/S_syn_06565.java (5)",
+    "Unknown errors in file: ~/tools/codeql_dbs/_src_synthetic_java_wrapped/unseen/java/S_syn_06803.java (5)"
+   ],
+   "all_alerts": 231
+  }
+ },
+ "alerts_by_rule": {
+  "benchmark": {
+   "java/sql-injection": 359,
+   "java/concatenated-sql-query": 120
+  },
+  "vulpy": {
+   "py/sql-injection": 3
+  },
+  "dvpwa": {},
+  "pygoat": {
+   "py/sql-injection": 1
+  },
+  "dvna": {
+   "js/sql-injection": 1
+  },
+  "synthetic_python": {
+   "py/sql-injection": 21
+  },
+  "synthetic_java": {},
+  "synthetic_javascript": {},
+  "synthetic_java_wrapped": {
+   "java/sql-injection": 131,
+   "java/concatenated-sql-query": 100
+  }
+ },
+ "A": {
+  "test|all|codeql": {
+   "n": 990,
+   "accuracy": 0.5051,
+   "precision": 1.0,
+   "recall": 0.0278,
+   "f1": 0.0541,
+   "auc": 0.5139,
+   "tp": 14,
+   "fp": 0,
+   "fn": 490,
+   "tn": 486,
+   "fpr": 0.0,
+   "fnr": 0.9722
+  },
+  "test|all|codeql_java_wrapped": {
+   "n": 990,
+   "accuracy": 0.603,
+   "precision": 0.944,
+   "recall": 0.2341,
+   "f1": 0.3752,
+   "auc": 0.6099,
+   "tp": 118,
+   "fp": 7,
+   "fn": 386,
+   "tn": 479,
+   "fpr": 0.0144,
+   "fnr": 0.7659
+  },
+  "test|python|codeql": {
+   "n": 450,
+   "accuracy": 0.5111,
+   "precision": 1.0,
+   "recall": 0.0598,
+   "f1": 0.1129,
+   "auc": 0.5299,
+   "tp": 14,
+   "fp": 0,
+   "fn": 220,
+   "tn": 216,
+   "fpr": 0.0,
+   "fnr": 0.9402
+  },
+  "test|java|codeql": {
+   "n": 288,
+   "accuracy": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 144,
+   "tn": 144,
+   "fpr": 0.0,
+   "fnr": 1.0
+  },
+  "test|java|codeql_java_wrapped": {
+   "n": 288,
+   "accuracy": 0.8368,
+   "precision": 0.9369,
+   "recall": 0.7222,
+   "f1": 0.8157,
+   "auc": 0.8368,
+   "tp": 104,
+   "fp": 7,
+   "fn": 40,
+   "tn": 137,
+   "fpr": 0.0486,
+   "fnr": 0.2778
+  },
+  "test|javascript|codeql": {
+   "n": 252,
+   "accuracy": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 126,
+   "tn": 126,
+   "fpr": 0.0,
+   "fnr": 1.0
+  },
+  "unseen|all|codeql": {
+   "n": 1200,
+   "accuracy": 0.3942,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.4927,
+   "tp": 0,
+   "fp": 7,
+   "fn": 720,
+   "tn": 473,
+   "fpr": 0.0146,
+   "fnr": 1.0
+  },
+  "unseen|all|codeql_java_wrapped": {
+   "n": 1200,
+   "accuracy": 0.4942,
+   "precision": 0.9449,
+   "recall": 0.1667,
+   "f1": 0.2834,
+   "auc": 0.576,
+   "tp": 120,
+   "fp": 7,
+   "fn": 600,
+   "tn": 473,
+   "fpr": 0.0146,
+   "fnr": 0.8333
+  },
+  "unseen|python|codeql": {
+   "n": 480,
+   "accuracy": 0.4854,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.4854,
+   "tp": 0,
+   "fp": 7,
+   "fn": 240,
+   "tn": 233,
+   "fpr": 0.0292,
+   "fnr": 1.0
+  },
+  "unseen|java|codeql": {
+   "n": 360,
+   "accuracy": 0.3333,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 240,
+   "tn": 120,
+   "fpr": 0.0,
+   "fnr": 1.0
+  },
+  "unseen|java|codeql_java_wrapped": {
+   "n": 360,
+   "accuracy": 0.6667,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6667,
+   "auc": 0.75,
+   "tp": 120,
+   "fp": 0,
+   "fn": 120,
+   "tn": 120,
+   "fpr": 0.0,
+   "fnr": 0.5
+  },
+  "unseen|javascript|codeql": {
+   "n": 360,
+   "accuracy": 0.3333,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 240,
+   "tn": 120,
+   "fpr": 0.0,
+   "fnr": 1.0
+  }
+ },
+ "B": {
+  "codeql": {
+   "n": 504,
+   "accuracy": 0.5893,
+   "precision": 0.5678,
+   "recall": 1.0,
+   "f1": 0.7244,
+   "auc": 0.5539,
+   "tp": 272,
+   "fp": 207,
+   "fn": 0,
+   "tn": 25,
+   "fpr": 0.8922,
+   "fnr": 0.0,
+   "benchmark_score": 0.1078
+  },
+  "codeql_taint_only": {
+   "n": 504,
+   "accuracy": 0.8274,
+   "precision": 0.7577,
+   "recall": 1.0,
+   "f1": 0.8621,
+   "auc": 0.8125,
+   "tp": 272,
+   "fp": 87,
+   "fn": 0,
+   "tn": 145,
+   "fpr": 0.375,
+   "fnr": 0.0,
+   "benchmark_score": 0.625
+  }
+ },
+ "B_files_flagged_by_rule": {
+  "java/concatenated-sql-query|FP": 120,
+  "java/sql-injection|FP": 87,
+  "java/sql-injection|TP": 272
+ },
+ "C": {
+  "codeql": {
+   "n": 46,
+   "accuracy": 0.9783,
+   "precision": 1.0,
+   "recall": 0.8333,
+   "f1": 0.9091,
+   "auc": 0.9167,
+   "tp": 5,
+   "fp": 0,
+   "fn": 1,
+   "tn": 40,
+   "fpr": 0.0,
+   "fnr": 0.1667
+  },
+  "codeql|vulpy": {
+   "n": 30,
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "auc": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 27,
+   "fpr": 0.0,
+   "fnr": 0.0
+  },
+  "codeql|dvpwa": {
+   "n": 12,
+   "accuracy": 0.9167,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "tn": 11,
+   "fpr": 0.0,
+   "fnr": 1.0
+  },
+  "codeql|pygoat": {
+   "n": 3,
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "auc": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "fpr": 0.0,
+   "fnr": 0.0
+  },
+  "codeql|dvna": {
+   "n": 1,
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "auc": NaN,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "fpr": 0.0,
+   "fnr": 0.0
+  }
+ },
+ "C_rows": [
+  {
+   "repo": "vulpy",
+   "file": "bad/db.py",
+   "line": 15,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/db.py",
+   "line": 16,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/db.py",
+   "line": 19,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/db_init.py",
+   "line": 17,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/db_init.py",
+   "line": 20,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/db_init.py",
+   "line": 30,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libmfa.py",
+   "line": 12,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libmfa.py",
+   "line": 27,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libmfa.py",
+   "line": 43,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libmfa.py",
+   "line": 59,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libmfa.py",
+   "line": 78,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libposts.py",
+   "line": 14,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libposts.py",
+   "line": 28,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libuser.py",
+   "line": 12,
+   "label": 1,
+   "codeql": 1,
+   "alert_lines": [
+    12
+   ]
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libuser.py",
+   "line": 25,
+   "label": 1,
+   "codeql": 1,
+   "alert_lines": [
+    25
+   ]
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libuser.py",
+   "line": 38,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "bad/libuser.py",
+   "line": 53,
+   "label": 1,
+   "codeql": 1,
+   "alert_lines": [
+    53
+   ]
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/db_init.py",
+   "line": 17,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/db_init.py",
+   "line": 29,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libmfa.py",
+   "line": 12,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libmfa.py",
+   "line": 27,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libmfa.py",
+   "line": 43,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libmfa.py",
+   "line": 59,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libmfa.py",
+   "line": 78,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libposts.py",
+   "line": 14,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libposts.py",
+   "line": 28,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libuser.py",
+   "line": 22,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libuser.py",
+   "line": 61,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libuser.py",
+   "line": 92,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "vulpy",
+   "file": "good/libuser.py",
+   "line": 103,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/course.py",
+   "line": 18,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/course.py",
+   "line": 37,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/course.py",
+   "line": 47,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/mark.py",
+   "line": 25,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/mark.py",
+   "line": 37,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/review.py",
+   "line": 24,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/review.py",
+   "line": 36,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/student.py",
+   "line": 17,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/student.py",
+   "line": 36,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/student.py",
+   "line": 45,
+   "label": 1,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/user.py",
+   "line": 23,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "dvpwa",
+   "file": "sqli/dao/user.py",
+   "line": 33,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "pygoat",
+   "file": "dockerized_labs/sql_injection_lab/app.py",
+   "line": 16,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "pygoat",
+   "file": "dockerized_labs/sql_injection_lab/app.py",
+   "line": 25,
+   "label": 0,
+   "codeql": 0,
+   "alert_lines": []
+  },
+  {
+   "repo": "pygoat",
+   "file": "dockerized_labs/sql_injection_lab/app.py",
+   "line": 57,
+   "label": 1,
+   "codeql": 1,
+   "alert_lines": [
+    57
+   ]
+  },
+  {
+   "repo": "dvna",
+   "file": "core/appHandler.js",
+   "line": 11,
+   "label": 1,
+   "codeql": 1,
+   "alert_lines": [
+    11
+   ]
+  }
+ ],
+ "C_unmatched_alerts": [],
+ "timing": {
+  "A_synthetic_s": 165.54,
+  "B_benchmark_s": 454.57,
+  "C_apps_s": 123.57,
+  "per_corpus": {
+   "benchmark": {
+    "create_s": 409.57,
+    "analyze_s": 45.0,
+    "total_s": 454.57
+   },
+   "vulpy": {
+    "create_s": 11.24,
+    "analyze_s": 18.77,
+    "total_s": 30.01
+   },
+   "dvpwa": {
+    "create_s": 9.15,
+    "analyze_s": 15.19,
+    "total_s": 24.34
+   },
+   "pygoat": {
+    "create_s": 13.93,
+    "analyze_s": 15.31,
+    "total_s": 29.24
+   },
+   "dvna": {
+    "create_s": 10.98,
+    "analyze_s": 29.0,
+    "total_s": 39.98
+   },
+   "synthetic_python": {
+    "create_s": 24.67,
+    "analyze_s": 15.17,
+    "total_s": 39.85
+   },
+   "synthetic_java": {
+    "create_s": 54.19,
+    "analyze_s": 25.52,
+    "total_s": 79.71
+   },
+   "synthetic_javascript": {
+    "create_s": 21.61,
+    "analyze_s": 24.37,
+    "total_s": 45.98
+   },
+   "synthetic_java_wrapped": {
+    "create_s": 58.43,
+    "analyze_s": 25.38,
+    "total_s": 83.81
+   }
+  }
+ }
+}

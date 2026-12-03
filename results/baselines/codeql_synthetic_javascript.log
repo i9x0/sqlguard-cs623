@@ -1,0 +1,1465 @@
+# corpus=synthetic_javascript language=javascript source_root=data\synthetic\files
+$ ~\tools\codeql\codeql.exe database create ~\tools\codeql_dbs\synthetic_javascript --language=javascript --source-root=data\synthetic\files --overwrite --threads=0
+[2026-12-03 19:32:12] [build-stdout] Parallel extraction with 16 threads.
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06258.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06401.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06402.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06407.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06417.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06481.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06482.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06487.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06495.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06514.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06527.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06537.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06545.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06548.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06556.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06557.js
+[2026-12-03 19:32:13] [build-stderr] WARNING: A restricted method in java.lang.System has been called
+[2026-12-03 19:32:13] [build-stderr] WARNING: java.lang.System::load has been called by com.semmle.util.files.SubstResolver in an unnamed module (file:/~/tools/codeql/javascript/tools/extractor-javascript.jar)
+[2026-12-03 19:32:13] [build-stderr] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-03 19:32:13] [build-stderr] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06482.js (122 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06417.js (124 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06481.js (124 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06514.js (123 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06402.js (125 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06574.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06575.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06583.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06258.js (126 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06591.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06537.js (123 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06596.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06556.js (122 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06495.js (124 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06407.js (126 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06548.js (122 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06616.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06631.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06527.js (121 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06545.js (121 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06603.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06557.js (121 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06662.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06671.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06679.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06615.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06487.js (125 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06647.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06626.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06687.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06401.js (130 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06690.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06575.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06694.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06583.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06697.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06574.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06705.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06662.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06719.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06603.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06736.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06591.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06631.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06743.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06738.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06626.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06744.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06671.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06679.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06752.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06777.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06616.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06784.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06687.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06788.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06596.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06797.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06647.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06690.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06705.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06798.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06799.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06817.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06694.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06697.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06837.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06842.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06615.js (44 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06736.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06845.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06855.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06743.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06859.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06719.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06872.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06744.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06873.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06752.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06886.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06777.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06890.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06738.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06892.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06817.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06893.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06855.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06904.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06797.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06788.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06914.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06799.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06926.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06944.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06837.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06950.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06842.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06959.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06784.js (38 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06960.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06798.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06966.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06872.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06967.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06873.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06859.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06978.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06976.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06886.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06990.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06845.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-06999.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06904.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06893.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07008.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07004.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06950.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07010.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06959.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07017.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06892.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07034.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06926.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07035.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06890.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07045.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06978.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07047.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06976.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06960.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07055.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07061.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06967.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07077.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06990.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07084.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07008.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07085.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07010.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07090.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06966.js (38 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07094.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07004.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07096.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06999.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07103.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06944.js (44 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07108.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-06914.js (47 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07109.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07017.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07114.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07055.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07117.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07047.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07119.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07034.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07123.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07084.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07124.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07077.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07126.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07090.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07136.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07085.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07146.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07096.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07153.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07045.js (37 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07154.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07035.js (41 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07162.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07117.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07165.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07061.js (45 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07094.js (37 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07114.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07177.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07180.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07185.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07103.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07108.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07119.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07189.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07192.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07197.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07109.js (38 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07201.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07124.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07208.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07126.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07215.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07146.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07216.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07153.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07219.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07136.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07220.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07123.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07165.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07224.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07225.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07154.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07230.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07180.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07231.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07162.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07234.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07197.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07236.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07177.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07254.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07185.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07255.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07208.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07263.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07215.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07269.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07216.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07201.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07275.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07277.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07189.js (35 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07281.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07220.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07284.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07225.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07219.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07296.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07299.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07224.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07307.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07192.js (42 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07308.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07231.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07322.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07230.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07327.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07234.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07328.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07255.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07263.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07330.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07333.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07236.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07335.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07284.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07275.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07336.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07338.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07254.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07341.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07269.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07345.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07299.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07296.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07357.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07348.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07322.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07364.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07277.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07367.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07308.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07281.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07371.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07376.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07333.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07377.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07336.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07381.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07338.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07328.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07390.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07335.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07382.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07395.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07307.js (40 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07397.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07345.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07399.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07327.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07330.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07341.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07403.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07357.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07405.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07404.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07406.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07348.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07408.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07364.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07418.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07371.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07419.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07376.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07424.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07377.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07435.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07381.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07439.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07382.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07444.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07395.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07447.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07399.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07450.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07367.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07460.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07397.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07408.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07406.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07467.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07474.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07462.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07390.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07479.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07403.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07484.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07418.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07405.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07492.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07493.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07404.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07496.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07419.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07500.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07435.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07424.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07502.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07504.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07447.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07439.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07512.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07510.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07444.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07450.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07515.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07516.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07474.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07517.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07462.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07521.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07460.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07522.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07484.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07526.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07492.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07532.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07467.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07534.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07500.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07544.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07496.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07547.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07479.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07502.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07550.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07555.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07493.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07556.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07515.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07559.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07512.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07516.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07562.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07584.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07504.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07585.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07517.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07588.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07510.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07596.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07521.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07600.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07534.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07532.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07602.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07603.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07526.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07606.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07555.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07607.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07547.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07610.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07559.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07616.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07584.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07618.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07562.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07625.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07544.js (35 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07626.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07596.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07632.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07556.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07633.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07550.js (37 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07637.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07522.js (43 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07645.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07588.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07602.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07652.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07651.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07585.js (40 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07654.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07603.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07606.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07607.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07657.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07670.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07661.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07600.js (43 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07616.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07673.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07688.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07618.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07689.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07625.js (42 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07633.js (37 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07610.js (45 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07692.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07697.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07702.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07632.js (44 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07652.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07651.js (32 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07703.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07705.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07654.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07708.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07645.js (43 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07637.js (43 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07626.js (48 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07726.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07720.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07713.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07739.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07670.js (34 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07745.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07657.js (35 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07748.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07661.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07750.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07688.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07751.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07692.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07758.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07689.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07759.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07673.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07769.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07697.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07771.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07702.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07777.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07705.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07783.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07708.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07786.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07720.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07745.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07787.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07789.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07713.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07739.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07790.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07791.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07703.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07748.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07794.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\test\javascript\syn-07799.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07751.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00019.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07758.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00020.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07750.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00035.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07726.js (37 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07769.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00040.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00133.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07759.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00135.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07771.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00136.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07786.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00137.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07777.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00171.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07783.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00199.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00019.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00225.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07789.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00279.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00020.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00356.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07787.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07794.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00380.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00412.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00035.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07799.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00432.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00459.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00040.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00464.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07791.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00479.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00135.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00560.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00137.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00575.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00133.js (30 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\test\javascript\syn-07790.js (38 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00629.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00608.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00225.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00643.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00136.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00647.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00279.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00658.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00199.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00664.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00171.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00682.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00356.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00693.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00380.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00729.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00459.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00464.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00811.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00788.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00432.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00479.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00560.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00826.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00850.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00856.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00412.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00890.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00575.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00910.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00608.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00629.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-00951.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01020.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00647.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00643.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01024.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01038.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00658.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01060.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00693.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01097.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00682.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00664.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01101.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01119.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00729.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01162.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00826.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01198.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00811.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01210.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00856.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01228.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01020.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01272.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00850.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00951.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00788.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01284.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00890.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01038.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01325.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01339.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01343.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01323.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-00910.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01351.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01060.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01368.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01119.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01101.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01097.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01375.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01376.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01371.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01024.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01381.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01162.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01401.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01198.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01430.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01210.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01439.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01272.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01447.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01343.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01486.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01284.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01490.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01339.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01228.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01496.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01323.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01548.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01559.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01325.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01560.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01351.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01575.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01368.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01576.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01376.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01371.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01582.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01617.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01381.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01401.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01654.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01629.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01439.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01375.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01660.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01707.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01430.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01757.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01490.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01778.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01486.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01784.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01447.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01797.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01496.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01821.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01582.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01560.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01575.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01548.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01892.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01559.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01906.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01919.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01969.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01617.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01576.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02033.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02092.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01629.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02133.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-01980.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01660.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01654.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02212.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02171.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01707.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02216.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01757.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02252.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01778.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02282.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01784.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02299.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01892.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01821.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02379.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02367.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01969.js (17 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02389.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02092.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02391.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02033.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02406.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01797.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01919.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02435.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02454.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01906.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02133.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02466.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02515.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02171.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02524.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-01980.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02525.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02216.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02528.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02212.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02282.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02558.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02556.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02252.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02565.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02299.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02572.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02379.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02389.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02599.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02590.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02367.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02605.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02391.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02615.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02435.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02616.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02406.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02716.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02466.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02766.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02454.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02771.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02515.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02872.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02525.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02882.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02524.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02898.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02558.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02909.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02572.js (19 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02911.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02528.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02913.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02565.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02920.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02590.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02556.js (31 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02615.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02599.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02938.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02616.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02940.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03003.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02716.js (20 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03005.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-02960.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03033.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02605.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02766.js (22 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02771.js (21 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03034.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03065.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03041.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02872.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03070.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02913.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02898.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03080.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02882.js (29 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03089.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02909.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03090.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02911.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02920.js (23 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03091.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03130.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03125.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02940.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03033.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03152.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02938.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03003.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03005.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03186.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03196.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-02960.js (24 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03187.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03191.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03197.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03034.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03152.js (15 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03070.js (33 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03187.js (14 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03196.js (14 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03355.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03363.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03091.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03065.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03384.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03304.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03409.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03090.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03311.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03130.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03125.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03459.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03191.js (15 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03041.js (36 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03080.js (26 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03089.js (25 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03575.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03494.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03576.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03682.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03562.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03471.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03426.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03197.js (15 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03688.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03186.js (16 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03714.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03409.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03355.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03363.js (18 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03729.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03751.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03781.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03384.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03562.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03471.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03814.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03889.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03576.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03311.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03494.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03910.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03923.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03820.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03426.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03688.js (27 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03946.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03933.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03958.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03304.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03459.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03970.js
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03974.js
+[2026-12-03 19:32:13] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03575.js (28 ms)
+[2026-12-03 19:32:13] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-03990.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03682.js (47 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03714.js (46 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03729.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04037.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03889.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04047.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03751.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04089.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04136.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03814.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03781.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04148.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04182.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04183.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03958.js (46 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03923.js (46 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03933.js (46 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04196.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04220.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04223.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03910.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03946.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03990.js (53 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04227.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04235.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04259.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04183.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04282.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04148.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04047.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04220.js (10 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04089.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04182.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04296.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04372.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04313.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04483.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04037.js (37 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03970.js (56 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03820.js (57 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04136.js (37 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-03974.js (56 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04609.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04576.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04196.js (10 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04585.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04223.js (10 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04492.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04658.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04697.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04657.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04674.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04235.js (27 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04699.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04282.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04609.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04483.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04492.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04585.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04764.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04296.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04789.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04773.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04372.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04259.js (33 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04831.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04821.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04844.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04697.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04227.js (33 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04674.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04576.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04889.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04313.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04915.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04657.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04846.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04931.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04936.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04958.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04878.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-04964.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04658.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05002.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04699.js (11 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05003.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04764.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05057.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04789.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05085.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04831.js (34 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04889.js (33 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04773.js (34 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05147.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05144.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05130.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04915.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04931.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04964.js (37 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04846.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04844.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05165.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04821.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05202.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04958.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05057.js (23 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05003.js (33 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05210.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05216.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05002.js (37 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05219.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04936.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05229.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05175.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-04878.js (38 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05231.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05218.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05256.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05268.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05260.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05085.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05336.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05147.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05144.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05341.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05373.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05130.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05388.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05165.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05417.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05202.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05428.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05229.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05210.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05436.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05219.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05548.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05216.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05491.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05577.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05175.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05591.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05218.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05635.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05336.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05256.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05686.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05702.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05231.js (28 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05260.js (28 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05706.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05724.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05268.js (28 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05757.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05388.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05767.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05341.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05790.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05417.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05373.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05859.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05872.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05428.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05883.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05436.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05911.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05548.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05941.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05591.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05577.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05945.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05961.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05491.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-05985.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05686.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06039.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05706.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05757.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05702.js (23 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06052.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06057.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06041.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05724.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05635.js (24 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06062.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06064.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05790.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06068.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05767.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06072.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05872.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06100.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05859.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06108.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05911.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06127.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05883.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06131.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05941.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06133.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05961.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06141.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05945.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06153.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-05985.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06175.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06057.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06201.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06039.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06203.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06052.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06204.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06041.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06254.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06062.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06303.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06064.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06306.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06068.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06322.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06100.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06072.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06328.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06331.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06108.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06131.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06372.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06375.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06141.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06133.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06378.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06398.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06127.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06425.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06153.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06459.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06175.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06203.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06484.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06496.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06201.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06555.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06254.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06204.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06618.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06602.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06303.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06622.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06306.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06625.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06322.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06644.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06331.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06664.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06375.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06670.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06328.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06712.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06372.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06726.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06398.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06755.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06459.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06766.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06425.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06767.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06378.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06768.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06555.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06496.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06774.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06782.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06602.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06805.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06618.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06808.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06622.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06813.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06644.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06856.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06625.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06670.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06940.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06942.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06484.js (27 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06953.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06664.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-06993.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06755.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07046.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06726.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06712.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07056.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07059.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06766.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07062.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06767.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07080.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06768.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07088.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06782.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07089.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06774.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07101.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06805.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06808.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06856.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07121.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07116.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06813.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07149.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07179.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06940.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07184.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06942.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07195.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06953.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07210.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07046.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07212.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07062.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07059.js (23 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07223.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-06993.js (26 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07080.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07238.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07300.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07325.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07101.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07351.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07088.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07361.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07089.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07426.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07056.js (26 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07432.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07121.js (13 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07470.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07149.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07116.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07505.js
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07564.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07184.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07572.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07179.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07575.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07195.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07672.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07210.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07704.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07212.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07707.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07223.js (13 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07727.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07238.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07738.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07351.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting data\synthetic\files\unseen\javascript\syn-07746.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07325.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07300.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07426.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07361.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07470.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07432.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07564.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07505.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07572.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07575.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07707.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07672.js (17 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07704.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07727.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07738.js (12 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting data\synthetic\files\unseen\javascript\syn-07746.js (10 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es2017.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es2016.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es3.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es5.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es6.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\es6_collections.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\proxy.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\bdd.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\jquery-3.2.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\should.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\lib\vows.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert_legacy.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\es\intl.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\child_process.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\buffer.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es2016.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\cluster.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es2017.js (33 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\console.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert_legacy.js (51 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\constants.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\proxy.js (53 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\crypto.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es5.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dgram.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\bdd.js (56 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dns.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\console.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\domain.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\should.js (102 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\events.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\domain.js (57 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\assert.js (123 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\globals.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\fs.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\events.js (24 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\http.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es6_collections.js (131 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\https.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dns.js (84 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\module.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\dgram.js (93 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\net.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\vows.js (167 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\os.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\buffer.js (188 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\path.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\module.js (48 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\process.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\child_process.js (202 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\punycode.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\http.js (79 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\querystring.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\process.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\readline.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\punycode.js (18 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\repl.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\cluster.js (192 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\querystring.js (15 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\stream.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\string_decoder.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\crypto.js (177 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\sys.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\readline.js (24 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\timers.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\repl.js (16 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\string_decoder.js (14 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tls.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tty.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es3.js (238 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\url.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\sys.js (10 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\util.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\timers.js (21 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\v8.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\url.js (22 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\constants.js (210 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\intl.js (262 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tty.js (25 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\vm.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\zlib.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\rhino.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\jsshell.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\util.js (45 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\spidermonkey.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\https.js (154 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\vm\v8.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\tls.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\chrome.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\net.js (163 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\fetchapi.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\fs.js (195 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\fileapi.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\globals.js (197 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\flash.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\v8.js (78 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\rhino.js (65 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_css.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_dom.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\os.js (166 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\spidermonkey.js (49 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_ext.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\stream.js (134 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_ext.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_xml.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\html5.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\path.js (172 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_css.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\es\es6.js (362 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_dom.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\vm.js (96 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\nodejs\zlib.js (98 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_vml.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_css.js (39 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\intl.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\v8.js (89 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\iphone.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\flash.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\mediasource.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\chrome.js (95 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\page_visibility.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\fetchapi.js (83 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\streamsapi.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_dom.js (66 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\url.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_css.js (49 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_xml.js (51 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_batterystatus.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_anim_timing.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\fileapi.js (89 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_vml.js (54 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css3d.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\page_visibility.js (35 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_device_sensor_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_event.js (63 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom1.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_batterystatus.js (19 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom2.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\intl.js (57 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom3.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\iphone.js (53 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom4.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\mediasource.js (52 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\url.js (32 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_encoding.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_elementtraversal.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css3d.js (23 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\gecko_event.js (113 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event3.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_device_sensor_event.js (29 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_gamepad.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_anim_timing.js (48 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_geolocation.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\vm\jsshell.js (184 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_indexeddb.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_encoding.js (40 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_midi.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\lib\jquery-3.2.js (478 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_navigation_timing.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom4.js (46 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_permissions.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_gamepad.js (28 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_pointer_events.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_geolocation.js (29 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_range.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event3.js (41 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_requestidlecallback.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\streamsapi.js (96 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_rtc.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_elementtraversal.js (64 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_screen_orientation.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_event.js (58 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_selectors.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_pointer_events.js (20 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_serviceworker.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_midi.js (36 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_touch_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_permissions.js (39 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_webcrypto.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\ie_dom.js (161 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_xml.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_selectors.js (24 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom3.js (99 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_screen_orientation.js (31 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webgl.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_css.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_dom.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_indexeddb.js (78 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_event.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_requestidlecallback.js (49 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_notifications.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom1.js (112 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_range.js (51 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_usercontent.js
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\webstorage.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_touch_event.js (34 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\whatwg_encoding.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_css.js (152 ms)
+[2026-12-03 19:32:14] [build-stdout] Extracting ~\tools\codeql\javascript\tools\data\externs\web\window.js
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_webcrypto.js (47 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_usercontent.js (28 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\whatwg_encoding.js (26 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_serviceworker.js (66 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_event.js (39 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_dom.js (49 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_notifications.js (52 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_navigation_timing.js (114 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webstorage.js (51 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\window.js (30 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_dom2.js (168 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_xml.js (78 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webkit_css.js (94 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\w3c_rtc.js (165 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\html5.js (327 ms)
+[2026-12-03 19:32:14] [build-stdout] Done extracting ~\tools\codeql\javascript\tools\data\externs\web\webgl.js (165 ms)
+Finished writing database (relations: 5.48 MiB; string pool: 4.78 MiB).
+TRAP import complete (4.5s).
+Successfully created database at ~\tools\codeql_dbs\synthetic_javascript.
+$ ~\tools\codeql\codeql.exe database analyze ~\tools\codeql_dbs\synthetic_javascript codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=results\baselines\codeql_synthetic_javascript.sarif --threads=0 --sarif-category=synthetic_javascript
+[33/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Security\CWE-300\InsecureDependencyResolution.qlx.
+[87/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Diagnostics\ExtractedFiles.qlx.
+[88/105] Loaded ~\tools\codeql\qlpacks\codeql\javascript-queries\2.5.2\Diagnostics\ExtractionErrors.qlx.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractedFiles.ql.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractionErrors.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.ql.
+[1/105 eval 2s] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractedFiles.bqrs.
+[2/105 eval 2.2s] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractionErrors.bqrs.
+[3/105 eval 2.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.bqrs.
+Interpreting results.

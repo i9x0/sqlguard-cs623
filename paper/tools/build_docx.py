@@ -229,6 +229,13 @@ def inline(s, st=None, out=None, math=False):
                 i = skip_ws(s, i)
                 arg, i = read_group(s, i)
                 emit(cite_text(arg), S(st, _m=False, i=False) if math else None)
+            elif name == "footnote":
+                # Word copy: the footnote text goes inline in parentheses
+                i = skip_ws(s, i)
+                arg, i = read_group(s, i)
+                emit(" (")
+                inline(arg, st, out, math)
+                emit(")")
             elif name in ("ref", "eqref"):
                 i = skip_ws(s, i)
                 arg, i = read_group(s, i)
@@ -1133,26 +1140,32 @@ def build():
         cap_i = body.index("\\caption")
         caption, _ = read_group(body, skip_ws(body, cap_i + len("\\caption")))
         if "\\includegraphics" in body:
+            # a figure may hold several images (e.g. two stacked screenshots)
             gi = body.index("\\includegraphics")
-            opt, k = read_opt(body, gi + len("\\includegraphics"))
-            path, _ = read_group(body, skip_ws(body, k))
-            pdf = PAPER / (path if path.endswith(".pdf") else path + ".pdf")
-            png = ASSETS / (Path(path).stem + ".png")
-            rasterize_pdf(pdf, png)
-            frac = 1.0
-            m = re.search(r"width=([\d.]*)\\(columnwidth|textwidth|linewidth)", opt or "")
-            if m:
-                frac = float(m.group(1) or 1)
-                base = TEXT_W if m.group(2) == "textwidth" else (COL_W if not wide else TEXT_W)
-            else:
-                base = TEXT_W if wide else COL_W
-            width = frac * base
+            while gi != -1:
+                opt, k = read_opt(body, gi + len("\\includegraphics"))
+                path, end = read_group(body, skip_ws(body, k))
+                if path.lower().endswith((".png", ".jpg", ".jpeg")):
+                    png = PAPER / path
+                else:
+                    pdf = PAPER / (path if path.endswith(".pdf") else path + ".pdf")
+                    png = ASSETS / (Path(path).stem + ".png")
+                    rasterize_pdf(pdf, png)
+                frac = 1.0
+                m = re.search(r"width=([\d.]*)\\(columnwidth|textwidth|linewidth)", opt or "")
+                if m:
+                    frac = float(m.group(1) or 1)
+                    base = TEXT_W if m.group(2) == "textwidth" else (COL_W if not wide else TEXT_W)
+                else:
+                    base = TEXT_W if wide else COL_W
+                B.picture(png, frac * base, after=1)
+                gi = body.find("\\includegraphics", end)
         else:  # TikZ: crop from compiled PDF
             png = ASSETS / ("fig_%s_tikz.png" % num)
             first_words = re.sub(r"[{}\\]", "", caption).split(".")[0]
             region = crop_tikz_figure(first_words, png)
             width = min(region.width / 72.0, TEXT_W)
-        B.picture(png, width)
+            B.picture(png, width)
         cap = [("Fig. %s." % num, {}), ("\u2002", {})] + R(caption)
         B.par(cap, size=8, align=WD_ALIGN_PARAGRAPH.JUSTIFY, indent=Pt(0), before=0, after=10)
 

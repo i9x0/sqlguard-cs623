@@ -1,0 +1,86 @@
+# corpus=vulpy language=python source_root=external\vulpy
+$ ~\tools\codeql\codeql.exe database create ~\tools\codeql_dbs\vulpy --language=python --source-root=external\vulpy --overwrite --threads=0
+[2026-12-03 19:27:33] [build-stdout] INFO: The Python extractor has recently stopped extracting the standard library by default. If you encounter problems, please let us know by submitting an issue to https://github.com/github/codeql. It is possible to re-enable extraction of the standard library by setting the environment variable CODEQL_EXTRACTOR_PYTHON_EXTRACT_STDLIB.
+[2026-12-03 19:27:34] [build-stdout] [INFO] Extraction will use the Python 3 standard library.
+[2026-12-03 19:27:34] [build-stdout] [INFO] Python extractor version 7.2.1
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted file external\vulpy\bad\api_list.py in 62ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted file external\vulpy\bad\brute.py in 39ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted file external\vulpy\bad\db.py in 60ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [2] Extracted file external\vulpy\bad\db_init.py in 64ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted file external\vulpy\bad\api_post.py in 95ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted file external\vulpy\bad\libposts.py in 43ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted file external\vulpy\bad\libapi.py in 66ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\bad\libsession.py in 42ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted folder external\vulpy\bad in 2ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [6] Extracted file external\vulpy\bad\mod_csp.py in 47ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [7] Extracted file external\vulpy\bad\libmfa.py in 83ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\good\cutpasswd.py in 30ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [8] Extracted file external\vulpy\bad\libuser.py in 68ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted file external\vulpy\bad\mod_hello.py in 59ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [7] Extracted file external\vulpy\good\httpbrute.py in 34ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [8] Extracted file external\vulpy\good\libposts.py in 39ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [6] Extracted file external\vulpy\good\db_init.py in 53ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [14] Extracted file external\vulpy\good\libmfa.py in 79ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [15] Extracted file external\vulpy\good\mod_csp.py in 62ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [13] Extracted file external\vulpy\good\libsession.py in 88ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\good\libapi.py in 101ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [7] Extracted file external\vulpy\good\mod_hello.py in 77ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [13] Extracted file external\vulpy\utils\luncheck.py in 17ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\utils\crack-hash.py in 46ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted file external\vulpy\bad\mod_posts.py in 196ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [9] Extracted file external\vulpy\bad\vulpy-ssl.py in 202ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted file external\vulpy\good\libuser.py in 163ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted file external\vulpy\utils\fernet-generate-key.py in 32ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted folder external\vulpy\utils in 2ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [9] Extracted file external\vulpy\utils\skey.py in 33ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [14] Extracted file external\vulpy\utils\rsa-decrypt.py in 118ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [2] Extracted file external\vulpy\bad\mod_mfa.py in 250ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [12] Extracted file external\vulpy\utils\ca-csr-create.py in 162ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted file external\vulpy\bad\vulpy.py in 263ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib in 5ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [6] Extracted file external\vulpy\good\mod_posts.py in 183ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\sqlite3 in 5ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted file external\vulpy\utils\crack-cvv.py in 53ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\utils\hashfile.py in 93ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted folder external\vulpy\good in 2ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted file external\vulpy\bad\mod_user.py in 285ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\json in 5ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted file external\vulpy\utils\generate_bad_passwords.py in 81ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted module sys in 2ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted module time in 6ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\re in 5ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [13] Extracted file external\vulpy\utils\aes-decrypt.py in 160ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [7] Extracted file external\vulpy\good\mod_welcome1.py in 175ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [2] Extracted file external\vulpy\utils\scrypt-verify.py in 116ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [6] Extracted file external\vulpy\utils\rsa-keygen.py in 88ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted file external\vulpy\utils\httpbrute.py in 84ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [11] Extracted file external\vulpy\bad\mod_api.py in 375ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [11] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\lib in 5ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [4] Extracted module binascii in 6ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [11] Extracted folder ~\AppData\Local\Python\pythoncore-3.14-64\Lib\logging in 4ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [9] Extracted file external\vulpy\utils\rsa-verify.py in 139ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [10] Extracted file external\vulpy\utils\rsa-encrypt.py in 111ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [3] Extracted file external\vulpy\utils\scrypt-generate.py in 98ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [5] Extracted file external\vulpy\utils\hmac_generate.py in 105ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [8] Extracted file external\vulpy\good\mod_mfa.py in 332ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [16] Extracted file external\vulpy\good\mod_api.py in 361ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [15] Extracted file external\vulpy\good\mod_user.py in 295ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [13] Extracted file external\vulpy\utils\rsa-sign.py in 112ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [14] Extracted file external\vulpy\good\vulpy-ssl.py in 188ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [1] Extracted file external\vulpy\utils\ca-create.py in 152ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [7] Extracted file external\vulpy\utils\ca-csr-load.py in 116ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [6] Extracted file external\vulpy\utils\aes-encrypt.py in 81ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [2] Extracted file external\vulpy\utils\scrypt-crack.py in 84ms
+[2026-12-03 19:27:35] [build-stdout] [INFO] [12] Extracted file external\vulpy\good\vulpy.py in 190ms
+[2026-12-03 19:27:36] [build-stderr] Scanning for files in external\vulpy...
+Finished writing database (relations: 253.85 KiB; string pool: 2.08 MiB).
+TRAP import complete (3.3s).
+Successfully created database at ~\tools\codeql_dbs\vulpy.
+$ ~\tools\codeql\codeql.exe database analyze ~\tools\codeql_dbs\vulpy codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=results\baselines\codeql_vulpy.sarif --threads=0 --sarif-category=vulpy
+[46/52] Loaded ~\tools\codeql\qlpacks\codeql\python-queries\1.9.2\Diagnostics\ExtractedFiles.qlx.
+[47/52] Loaded ~\tools\codeql\qlpacks\codeql\python-queries\1.9.2\Diagnostics\ExtractionWarnings.qlx.
+Starting evaluation of codeql\python-queries\Diagnostics\ExtractionWarnings.ql.
+Starting evaluation of codeql\python-queries\Diagnostics\ExtractedFiles.ql.
+[1/52 eval 952ms] Evaluation done; writing results to codeql\python-queries\Diagnostics\ExtractedFiles.bqrs.
+[2/52 eval 985ms] Evaluation done; writing results to codeql\python-queries\Diagnostics\ExtractionWarnings.bqrs.
+Interpreting results.
